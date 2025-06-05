@@ -433,6 +433,8 @@ const Students: React.FC = () => {
     }
   }, [selectedYear]);
 
+  // console
+
   useEffect(() => {
     if (selectedYear && selectedClass && selectedSection) {
       void fetchStudents();
