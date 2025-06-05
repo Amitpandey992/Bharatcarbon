@@ -1,0 +1,137 @@
+{
+  "STRATEGY": "Strategy",
+  "MASTER": "Master",
+  "FRAMEWORKS": "Frameworks",
+  "PILLARS": "Pillars",
+  "KPIS": "Kpi's",
+  "STAKEHOLDERS": "Stakeholders",
+  "PRIORITY": "Priority Setting",
+  "TARGET": "Target Setting",
+
+
+
+
+  "FRAMEWORK_PAGE_TITLE": "Frameworks",
+  "FRAMEWORK_NAME": "Framework Name",
+  "FRAMEWORK_ADD_BUTTON": "Create Framework",
+  "UPDATE_FRAMEWORK_BTN": "Update Framework",
+  "FRAMEWORK_DELETE_TEXT": "Delete Framework",
+  "FRAMEWORK_INPUT_LABEL": "Framework Name",
+  "FRAMEWORK_INPUT_TXT": "Enter Framework Name",
+  "FRAMEWORK_INPUT_ERROR_MSG": "Please Input The Framework Name!",
+  "FRAMEWORK_INPUT_TEXT_LIMIT_ERROR_MSG": "Maximum 50 Characters Allowed",
+  "ADD_FRAMEWORK_POPUP": "Are You Sure To Create Framework?",
+  "FRAMEWORK_UPDATE_POPUP": "Are You Sure To Update Framework?",
+  "FRAMEWORK_DELETE_POPUP": "Are You Sure To Delete This Framework?",
+  "FRAMEWORK_PAGE_ERROR" : "Failed To Create Framework!",
+  "FRAMEWORK_UPDATE_ERROR" : "Failed To Update Framework!",
+  "FRAMEWORK_DELETE_ERROR" : "Failed To Delete Framework!",
+  "FRAMEWORK_UPDATE_SUCCESS" : "Framework Updated Successfully!",
+  "FRAMEWORK_CREATE_SUCCESS" : "Framework Created Successfully!",
+  "FRAMEWORK_DELETE_SUCCESS" : "Framework Deleted Successfully!",
+
+  
+
+  "ISACTIVE_ACTIVE" : "Active",
+  "ISACTIVE_INACTIVE" : "Inactive",
+  "ISACTIVE_POPUP" : "Are You Sure To Change Status?",
+
+  "FRAMEWORK" : "Framework",
+  "PILLAR" : "Pillar",
+  "KPI" : "KPI",
+  "STAKEHOLDER" : "Stakeholder",
+  "QUESTIONS" : "Questions",
+  "STATUS" : "Status",
+  "ACTION" : "Action",
+  "TYPE" : "Type",
+  "QUALITATIVE" : "Qualitative",
+  "QUANTITATIVE" : "Quantitative",
+  "APPROVE_STATUS" : "Approval Status",
+  "YES" : "Yes",
+  "CANCEL" : "Cancel",
+  "NO" : "No",
+  "UNKNOWN" : "Unknown",
+
+  "SEARCH" : "Search",
+  "RESET" : "Reset",
+  "CLOSE" : "Close",
+  "FILTER" : "Filter",
+  
+
+  "MINIMUM_3_CHARACTERS" : "Minimum 3 Characters Required",
+
+  "PILLAR_TABLE_NAME" : "Pillar Name",
+  "PILLAR_DELETE_POPUP" : "Are You Sure To Delete This Pillar?",
+  "PILLAR_ERROR":"Failed To Create Pillar!",
+  "SELECT_FRAMEWORK" : "Select A Framework",
+  "SELECT_FRAMEWORK_ERROR" : "Please Select A Framework!",
+  "PILLAR_INPUT_ERROR" : "Please Input The Pillar Name!",
+  "PILLAR_INPUT_TEXT_LIMIT_ERROR" : "Maximum 30 Characters Allowed",
+  "PILLAR_INPUT_TEXT_ERROR" : "Must Be A Valid Text",
+  "PILLAR_INPUT_TEXT_EMPTY" : "Cannot Be Empty",
+  "PILLAR_INPUT_TXT" : "Enter Pillar Name",
+  "PILLAR_ADD_POPUP" : "Are You Sure To Create Pillar?",
+  "PILLAR_UPDATE_POPUP" : "Are You Sure To Update Pillar?",
+  "PILLAR_UPDATE_BTN" : "Update Pillar",
+  "PILLAR_ADD_BTN" : "Add Pillar",
+
+  "PILLAR_UPDATE_ERROR" : "Failed To Update Pillar!",
+  "PILLAR_DELETE_ERROR" : "Failed To Delete Pillar!",
+  "PILLAR_UPDATE_SUCCESS" : "Pillar Updated Successfully!",
+  "PILLAR_CREATE_SUCCESS" : "Pillar Created Successfully!",
+  "PILLAR_DELETE_SUCCESS" : "Pillar Deleted Successfully!",
+
+
+
+  "KPI_TABLE_NAME" : "KPI Name",
+  "KPI_DELETE_POPUP" : "Are You Sure To Delete This KPI?",
+  "KPI_ERROR":"Failed To Create KPI!",
+  "SELECT_PILLAR" : "Select A Pillar",
+  "SELECT_PILLAR_ERROR" : "Please Select A Pillar!",
+  "KPI_INPUT_ERROR" : "Please Input The KPI Name!",
+  "KPI_INPUT_TEXT_LIMIT_ERROR" : "Maximum 50 Characters Allowed",
+  "KPI_INPUT_TEXT_ERROR" : "Must Be A Valid Text",
+  "KPI_INPUT_TEXT_EMPTY" : "Cannot Be Empty",
+  "KPI_INPUT_TXT" : "Enter KPI Name",
+  "KPI_ADD_POPUP" : "Are You Sure To Create KPI?",
+  "KPI_UPDATE_POPUP" : "Are You Sure To Update KPI?",
+  "KPI_UPDATE_BTN" : "Update KPI",
+  "KPI_ADD_BTN" : "Add KPI",
+  "KPI_PAGE_ERROR" : "Failed To Save KPI, Please Try Again.",
+
+"KPI_UPDATE_ERROR" : "Failed To Update KPI!",
+"KPI_DELETE_ERROR" : "Failed To Delete KPI!",
+"KPI_UPDATE_SUCCESS" : "KPI Updated Successfully",
+"KPI_CREATE_SUCCESS" : "KPI Created Successfully!",
+"KPI_DELETE_SUCCESS" : "KPI Deleted Successfully!",
+
+  
+  "QUESTION" : "Question",
+  "QUESTION_UPDATE_BTN" : "Update Question",
+"QUESTION_ADD_BTN" : "Add Question",
+"QUESTION_ADD_POPUP" : "Are You Sure To Add This Question?",
+"QUESTION_UPDATE_POPUP" : "Are You Sure To Update This Question?",
+"QUESTION_DELETE_POPUP" : "Are You Sure To Delete This Question?",
+"QUESTION_INPUT_ERROR" : "Please Input The Question!",
+"QUESTION_TYPE_ERROR" : "Please Select The Question Type!",
+"STAKEHOLDER_INPUT" : "Select A Stakeholder",
+"STAKEHOLDER_INPUT_ERROR" : "Please Select A Stakeholder!",
+"KPI_INPUT" : "Select A KPI",
+"KPI_DROPDOWN_ERROR" : "Please select A KPI!",
+"QUESTION_PAGE_ERROR" : "Failed To Save Question, Please Try Again.",
+"QUESTION_CREATE_ERROR" : "Failed To Create Question!",
+"QUESTION_UPDATE_ERROR" : "Failed To Update Question!",
+"QUESTION_DELETE_ERROR" : "Failed To Delete Question!",
+"QUESTION_UPDATE_SUCCESS" : "Question updated Successfully!",
+"QUESTION_CREATE_SUCCESS" : "Question created Successfully!",
+"QUESTION_DELETE_SUCCESS" : "Question deleted Successfully!",
+"STAKEHOLDER_NAME" : "Stakeholder Name",
+
+
+
+"FRAMEWORK_FETCH_ERROR" : "Failed To Fetch Frameworks!",
+"PILLAR_FETCH_ERROR" : "Failed To Fetch Pillars!",
+"KPI_FETCH_ERROR" : "Failed To Fetch kpi's!",
+"QUESTION_FETCH_ERROR" : "Failed To Fetch Questions!"
+
+}

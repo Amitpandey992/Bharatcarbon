@@ -1,0 +1,231 @@
+.student_name {
+  font-family: Montserrat;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 120%;
+  letter-spacing: 0%;
+
+}
+
+.section_heading {
+  font-family: Montserrat;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 120%;
+  letter-spacing: 0%;
+  color: #282A3A;
+  ;
+
+}
+
+.class_section {
+  font-family: Montserrat;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 120%;
+  letter-spacing: 0%;
+  color: #282A3A;
+
+}
+
+.decimal {
+  font-family: Montserrat;
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 120%;
+  letter-spacing: 0%;
+  margin: 0;
+
+}
+
+.emission_number {
+  font-family: Montserrat;
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 120%;
+  letter-spacing: 0%;
+
+}
+
+.section_container {
+  border-radius: 8px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 15px;
+}
+
+.space_card {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  height: 100%;
+}
+
+.decimal_and_emissionNumber_div {
+  display: flex;
+  align-items: baseline;
+  margin-top: 4px;
+}
+
+
+/* EmissionsChart.scss */
+
+.emissions-chart-container {
+  width: 100%;
+  max-width: 1024px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  padding: 16px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+  .emissions-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 24px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e8e8e8;
+
+    .info-icon {
+      color: #999;
+      font-size: 16px;
+      margin-left: 8px;
+      cursor: pointer;
+    }
+  }
+
+  .chart-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .bar-row {
+    display: flex;
+    align-items: center;
+    height: 40px;
+    position: relative;
+  }
+
+  .category-label {
+    width: 150px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+  }
+
+  .bar-container {
+    flex-grow: 1;
+    height: 40px;
+    background-color: #f5f5f5;
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    overflow: hidden;
+    margin-right: 16px;
+
+  }
+
+  .bar {
+    height: 100%;
+    // border-radius: 100px 100px 0px 0px;
+    border-top-right-radius: 100px;
+    border-bottom-right-radius: 100px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    transition: width 0.3s ease;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    // overflow: hidden;
+    text-overflow: ellipsis;
+
+  }
+
+  .icon-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    margin-right: 8px;
+
+    .anticon {
+      font-size: 18px;
+      color: #333;
+    }
+  }
+
+  .value-container {
+    min-width: 90px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #1e2637;
+    color: white;
+    border-radius: 15px;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 0 12px;
+  }
+
+  .x-axis {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    height: 32px;
+    display: flex;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #e8e8e8;
+    margin-right: 10px;
+    color: #000000;
+
+    .tick {
+
+      .tick-value {
+        font-size: 12px;
+        color: #999;
+        text-align: center;
+        margin-top: 2px;
+        color: #5B5D6B;
+      }
+    }
+
+    @for $i from 0 through 16 {
+      .tick:nth-child(#{$i + 1}) {
+        left: percentage($i / 16);
+      }
+    }
+
+    .axis-label {
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 120%;
+      letter-spacing: 0%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: end;
+      font-size: 12px;
+      color: #000000;
+    }
+  }
+}
+
+.emissions-chart-wrapper {
+  padding: 12px;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}

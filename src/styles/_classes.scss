@@ -1,0 +1,89 @@
+.classes-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px;
+
+  .ant-card {
+    background-color: #f8f9fa;
+  }
+
+  .header-row,
+  .subheader-row {
+    margin-bottom: 24px;
+
+    .ant-typography {
+      margin: 0;
+    }
+  }
+
+  .subheader-row {
+    margin-bottom: 16px;
+  }
+
+  .custom-datepicker {
+    width: 153px;
+    background-color: #f3f4f8;
+  }
+
+  .action-buttons {
+    .ant-btn {
+      padding: 20px !important;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ant-btn-primary {
+      background-color: #435b37;
+      border-color: #3e563c;
+      color: #f3f4f8;
+    }
+
+    .ant-btn:nth-child(2),
+    .ant-btn:nth-child(3) {
+      background-color: transparent !important;
+      border-color: #719a5d !important;
+      color: #719a5d !important;
+      box-shadow: none !important;
+    }
+  }
+
+  .ant-table-wrapper {
+    border: 1px solid #d2d4da;
+    background-color: #f3f4f8;
+    border-radius: 4px;
+    border-color: #f3f4f8;
+    .ant-empty-description {
+      padding: 16px 0;
+    }
+  }
+  .add-btn {
+    &:hover {
+      background-color: #d2d4da;
+      border-radius: 10px;
+      padding: 2px;
+    }
+  }
+  .custom-table {
+    input {
+      width: 100%;
+      height: 40px;
+      flex-shrink: 0;
+      border: none;
+      background: #fafafa;
+
+      &:focus {
+        outline: none;
+        border-color: none;
+        box-shadow: none;
+      }
+    }
+  }
+}
+
+.custom-cell {
+  font-weight: 500;
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--Light-Green-Shades-Green100, #e1f3d9);
+}

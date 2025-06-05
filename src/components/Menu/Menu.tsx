@@ -1,0 +1,230 @@
+/* eslint-disable max-len */
+import {CaretDownOutlined, CaretUpOutlined} from '@ant-design/icons';
+import {Menu as MenuAnt, MenuProps} from 'antd';
+import React, {useEffect} from 'react';
+// import {useTranslation} from 'react-i18next';
+import {Link, useLocation, useNavigate} from 'react-router-dom';
+
+import {ReactComponent as Admin} from '../../assets/icons/Admin.svg';
+import {useAuth} from '../../context/AuthContext';
+import TranslatedText from '../../libraries/I18N/TranslatedText';
+
+const Menu: React.FC<{
+  setOpenKeys: React.Dispatch<React.SetStateAction<string[]>>;
+  openKeys: string[];
+}> = ({setOpenKeys, openKeys}) => {
+  const navigate = useNavigate();
+  const location = useLocation();
+  // const {t} = useTranslation();
+  const {user} = useAuth();
+  const currentLoggedInData = JSON.parse(
+    localStorage.getItem('currentLoggedInData') ?? '{}'
+  );
+  const userRole =
+    user?.role_id === 1
+      ? 'superAdmin'
+      : user?.role_id === 2
+        ? 'schoolAdmin'
+        : 'teacherAdmin';
+  // console.warn(currentLoggedInData?.institutionType);
+
+  const sideNav = [
+    {
+      key: 'Home',
+      icon: <Admin className="icon" style={{textAlign: 'center'}} />,
+      label: <TranslatedText translationKey="Home" />,
+      route: '/home',
+      disabled: false,
+      role: 'schoolAdmin'
+    },
+    {
+      key: 'create-class',
+      label: (
+        <Link to={'/create-school'}>
+          <TranslatedText translationKey="Create Institute" />
+        </Link>
+      ),
+      role: 'superAdmin'
+    },
+    {
+      key: 'Students',
+      label: (
+        <Link to={'/Students'}>
+          <TranslatedText translationKey="Students" />
+        </Link>
+      ),
+      role: 'teacherAdmin'
+    },
+    {
+      key: 'Institution Management',
+      icon: <Admin className="icon" style={{textAlign: 'center'}} />,
+      label: <TranslatedText translationKey="Institution Management" />,
+      route: '/Institution',
+      disabled: false,
+      role: 'schoolAdmin',
+      children: [
+        {
+          key: 'Institution-Info',
+          label: (
+            <Link to={'/Institution/Institution-Info'}>
+              <TranslatedText translationKey="Institution Info" />
+            </Link>
+          ),
+          role: 'schoolAdmin'
+        },
+        {
+          key:
+            currentLoggedInData?.institutionType === 'School'
+              ? 'Classes'
+              : 'Department',
+          label: (
+            <Link
+              to={
+                currentLoggedInData.institutionType === 'School'
+                  ? '/Institution/Classes'
+                  : '/Institution/department'
+              }
+            >
+              <TranslatedText
+                translationKey={
+                  currentLoggedInData?.institutionType === 'School'
+                    ? 'Classes'
+                    : 'Department'
+                }
+              />
+            </Link>
+          ),
+          role: 'schoolAdmin'
+        },
+        {
+          key: 'Permissions',
+          label: (
+            <Link
+              to={
+                currentLoggedInData?.institutionType === 'School'
+                  ? '/Institution/Permissions'
+                  : '/Institution/college_permissions'
+              }
+            >
+              <TranslatedText translationKey="Permissions" />
+            </Link>
+          ),
+          role: 'schoolAdmin'
+        },
+        {
+          key: 'Students',
+          label: (
+            <Link
+              to={
+                currentLoggedInData?.institutionType === 'School'
+                  ? '/Institution/Students'
+                  : '/Institution/college_Students'
+              }
+            >
+              <TranslatedText translationKey="Students" />
+            </Link>
+          ),
+          role: 'schoolAdmin'
+        }
+      ]
+    },
+    {
+      key: 'Sustainability Metrics',
+      icon: <Admin className="icon" style={{textAlign: 'center'}} />,
+      label: <TranslatedText translationKey="Sustainability Metrics" />,
+      route: '/Sustainability',
+      disabled: false,
+      role: 'schoolAdmin',
+      children: [
+        {
+          key: 'Overview',
+          label: (
+            <Link
+              to={
+                currentLoggedInData?.institutionType === 'School'
+                  ? '/Sustainability/Overview'
+                  : '/Sustainability/college_overview'
+              }
+            >
+              <TranslatedText translationKey="Overview" />
+            </Link>
+          ),
+          role: 'schoolAdmin'
+        },
+        {
+          key: 'Analytics',
+          label: (
+            <Link
+              to={
+                currentLoggedInData?.institutionType === 'School'
+                  ? '/Sustainability/Analytics'
+                  : '/Sustainability/college_analytics'
+              }
+            >
+              <TranslatedText translationKey="Analytics" />
+            </Link>
+          ),
+          role: 'schoolAdmin'
+        }
+      ]
+    }
+  ];
+
+  useEffect(() => {
+    const path = location.pathname;
+    const matchedNavItem = sideNav.find(
+      (item) => item.route && path.startsWith(item.route)
+    );
+
+    if (matchedNavItem) {
+      setOpenKeys([matchedNavItem.key]);
+    }
+  }, [location.pathname, setOpenKeys]);
+
+  const handleRedirect = ({key}: {key: string}) => {
+    const route = sideNav.find((item) => item.key === key)?.route ?? '';
+    if (route) {
+      navigate(route);
+    }
+  };
+
+  const onOpenChange: MenuProps['onOpenChange'] = (keys) => {
+    const lastKey = keys[keys.length - 1];
+    keys.shift();
+
+    setOpenKeys(keys.length > 0 ? keys : [lastKey]);
+  };
+
+  const filteredSideNav = sideNav
+    .filter((item) => item.role === userRole)
+    .map((item) => {
+      if (item.children) {
+        item.children = item.children.filter(
+          (child) => child.role === userRole
+        );
+      }
+
+      return item;
+    });
+
+  return (
+    <div className="topMenu">
+      <span className="menuTopTitle">Main Menu</span>
+      <MenuAnt
+        mode="inline"
+        items={filteredSideNav}
+        onClick={handleRedirect}
+        openKeys={openKeys}
+        onOpenChange={onOpenChange}
+        expandIcon={({isOpen}) => {
+          return isOpen ? <CaretUpOutlined /> : <CaretDownOutlined />;
+        }}
+        selectedKeys={location.pathname.split('/')}
+        className="menu"
+        triggerSubMenuAction="click"
+      />
+    </div>
+  );
+};
+
+export default Menu;

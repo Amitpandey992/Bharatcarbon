@@ -1,0 +1,35 @@
+:root {
+    --menuWidth: 330px;
+    --menuCollapseWidth: 98px;
+}
+
+.ant-layout-sider {
+    flex: 0 0 var(--menuWidth) !important;
+    max-width: var(--menuWidth) !important;
+    min-width: var(--menuWidth) !important;
+    width: var(--menuWidth) !important;
+    padding-bottom: 0px !important;
+    .ant-layout-sider-children {
+        display: flex;
+        flex-direction: column;
+        padding: 0px 25px;
+        .bottomMenu {
+            padding-top: 30px;
+            border-top: 1px solid #D2D4DA;
+            margin-top: auto;
+        }
+    }
+    &.ant-layout-sider-collapsed {
+        flex: 0 0 var(--menuCollapseWidth) !important;
+        max-width: var(--menuCollapseWidth) !important;
+        min-width: var(--menuCollapseWidth) !important;
+        width: var(--menuCollapseWidth) !important;
+    }
+}
+
+/* tabs */
+.ant-tabs-nav {
+    .ant-tabs-nav-wrap {
+
+    }
+}

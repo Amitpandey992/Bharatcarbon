@@ -1,0 +1,85 @@
+@use 'sass:math';
+
+//Fonts
+$font-primary: 'Montserrat', sans-serif;
+
+//Colors
+
+$color-primary: #20e2bd;
+$color-sec: #9fd983;
+$color-nav-hover: #ffffff20;
+$color-tri: #054064;
+$not-select-color: #ffffff;
+$select-color: #3bb3c1;
+$toggle-border: #ddf7fa;
+$toggle-no-select: #677489;
+$selected: #042c44;
+$color-selected: #21e2bd;
+$primary-button-hover: #2aa2b1;
+$default-button-hover: #f1f1f4;
+$button-continue: #024064;
+$icon-color: #99b1c7;
+$info-Icon: #d9d9d9;
+
+// Typography - Font Colors
+$color-text-primary: #333333;
+$color-text-secondary: #666666;
+$color-text-tertiary: #999999;
+$color-text-success: #52c41a;
+$color-text-warning: #faad14;
+$color-text-error: #f5222d;
+$color-text-info: #1890ff;
+$color-text-light: #ffffff;
+$color-text-dark: #000000;
+$color-text-muted: #8c8c8c;
+$color-text-link: #1890ff;
+$color-text-link-hover: #40a9ff;
+
+// Typography - Font Sizes
+$font-size-xs: 12px;
+$font-size-sm: 14px;
+$font-size-md: 16px;
+$font-size-lg: 18px;
+$font-size-xl: 20px;
+$font-size-xxl: 24px;
+$font-size-xxxl: 30px;
+$font-size-display: 36px;
+$font-size-hero: 48px;
+
+// Typography - Font Weights
+$font-weight-light: 300;
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+$font-weight-extrabold: 800;
+
+
+// color section
+
+// button colors
+$Green_btn : #435B37;
+$Gray_btn : #8BA7B8;
+
+//pill colors
+$Pista_pill : #D3EEC6;
+$Sky_pill : #BAF6EB;
+$Gray_pill : #B1C4CF;
+$Red_pill : #FBE9EA;
+$Green_Pill : #BFE6AC;
+
+//text colors
+$Dark_gray_text : #5B5D6B;
+$Light_gray_text : #777986;
+$Black_text : #282A3A;
+$Btn_Text_Color : #F3F4F8;
+
+// extra colors
+$Table_header : #F3F4F8;
+$Blue : #356683;
+$Dark_blue : #024064;
+
+@function pxToRem($value) {
+  $remValue: ($value / 16) + rem;
+  @return $remValue;
+}

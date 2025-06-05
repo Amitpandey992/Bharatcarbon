@@ -1,0 +1,112 @@
+// .student-details-popup-container {
+//   width: 100%;
+//   max-width: 800px;
+//   margin: 0 auto;
+//   background-color: #f5f5f5;
+//   padding: 16px;
+// }
+
+// .header-row {
+//   margin-bottom: 16px;
+// }
+
+// .header {
+//   display: flex;
+//   align-items: center;
+// }
+
+// .circle-number {
+//   background-color: #0C5A73;
+//   color: white;
+//   border-radius: 50%;
+//   width: 40px;
+//   height: 40px;
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   font-weight: 500;
+//   margin-right: 8px;
+// }
+
+// .more-info-text {
+//   font-size: 18px;
+// }
+
+// .main-card {
+//   margin-bottom: 16px;
+//   box-shadow: none;
+// }
+
+// .card-content {
+//   padding: 8px;
+// }
+
+// .details-title {
+//   margin-bottom: 16px;
+// }
+
+// .details-card {
+//   width: 100%;
+//   border-radius: 4px;
+// }
+
+// .details-space {
+//   width: 100%;
+// }
+
+// .detail-row {
+//   display: flex;
+//   justify-content: space-between;
+//   width: 100%;
+//   padding: 4px 0;
+// }
+
+// .up-arrow {
+//   color: #f5222d;
+//   margin-left: 8px;
+// }
+
+// .challenges-tag {
+//   background-color: #f0f0f0;
+//   border: 1px solid #d9d9d9;
+//   border-radius: 8px;
+//   color: #595959;
+//   padding: 2px 12px;
+//   font-size: 14px;
+//   display: inline-block;
+// }
+
+// .reward-tag {
+//   background-color: #e6f7ee;
+//   border: 1px solid #b7eb8f;
+//   border-radius: 8px;
+//   color: #52c41a;
+//   padding: 2px 12px;
+//   font-size: 14px;
+//   display: inline-block;
+// }
+
+// .cancel-button-container {
+//   text-align: left;
+// }
+
+// .cancel-button {
+//   background-color: #f0f0f0;
+//   border-color: #d9d9d9;
+//   color: #595959;
+// }
+
+// // Add border-top to the page
+// body {
+//   position: relative;
+  
+//   &::before {
+//     content: '';
+//     position: absolute;
+//     top: 0;
+//     left: 0;
+//     right: 0;
+//     height: 4px;
+//     background-color: #000000;
+//   }
+// }
