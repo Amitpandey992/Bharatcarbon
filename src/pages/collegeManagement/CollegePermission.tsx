@@ -73,10 +73,41 @@ const CollegePermission: React.FC = () => {
     setDrawerOpen(false);
   };
 
+  const fetchDepartments = async () => {
+    setIsLoading(true);
+    try {
+      const response = await DepartmentManagementService.getDepartmentsList(
+        user?._id,
+        selectedYear
+      );
+      console.warn('response', response);
+      setTableData(response.data);
+    } catch (error) {
+      console.error('Error fetching departments:', error);
+    } finally {
+      setIsLoading(false);
+      onDrawerClose();
+    }
+  };
+
   // const [selectedTeacher, setSelectedTeacher] = useState<string>('');
-  const handleAssign = (newTeacher: string) => {
-    console.log('Assigned new teacher:', newTeacher);
-    // Handle the assignment logic here
+  const handleAssign = async (departmentId: string, teacher: any) => {
+    setIsLoading(true);
+    try {
+      await DepartmentManagementService.addHodInfo({
+        _id: departmentId,
+        collegeId: teacher.collegeId,
+        departmentName: teacher.departmentName,
+        firstName: teacher.firstName,
+        lastName: teacher.lastName,
+        officialEmailId: teacher.officialEmailId,
+        mobileNumber: teacher.mobileNumber
+      });
+      console.log('Assigned new teacher:', departmentId);
+      void fetchDepartments();
+    } catch (error) {
+      console.warn('Error assigning new teacher:', error);
+    }
   };
 
   const handlePremissionChange = async (record: TeacherData) => {
@@ -216,23 +247,6 @@ const CollegePermission: React.FC = () => {
     }
   };
 
-  const fetchDepartments = async () => {
-    setIsLoading(true);
-    try {
-      const response = await DepartmentManagementService.getDepartmentsList(
-        user?._id,
-        selectedYear
-      );
-      console.warn('response', response);
-      setTableData(response.data);
-    } catch (error) {
-      console.error('Error fetching departments:', error);
-    } finally {
-      setIsLoading(false);
-      onDrawerClose();
-    }
-  };
-
   useEffect(() => {
     void fetchDepartments();
   }, []);
@@ -297,6 +311,7 @@ const CollegePermission: React.FC = () => {
         onAssign={handleAssign}
         currentTeacher={currentReassignHod}
         departmentList={tableData}
+        loading={isLoading}
       />
     </div>
   );

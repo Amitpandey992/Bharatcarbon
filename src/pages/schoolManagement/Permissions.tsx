@@ -78,8 +78,24 @@ const Permission: React.FC = () => {
   };
 
   // const [selectedTeacher, setSelectedTeacher] = useState<string>('');
-  const handleAssign = (newTeacher: string) => {
-    console.log('Assigned new teacher:', newTeacher);
+  const handleAssign = async (departmentId: string, teacher: any) => {
+    setIsLoading(true);
+    try {
+      await SchoolManagement.updateTeachersDetail(departmentId, {
+        schoolId: teacher.schoolId,
+        class: teacher.class,
+        section: teacher.section,
+        year: teacher.year,
+        classTeacherFirstName: teacher.classTeacherFirstName,
+        classTeacherLastName: teacher.classTeacherLastName,
+        classTeacherEmail: teacher.classTeacherEmail,
+        classTeacherMobileNumber: teacher.classTeacherMobileNumber
+      });
+      void fetchClasses();
+    } catch (error) {
+      console.warn('Error assigning new teacher:', error);
+    }
+
     // Handle the assignment logic here
   };
 
@@ -313,6 +329,7 @@ const Permission: React.FC = () => {
         onAssign={handleAssign}
         currentTeacher={currentReassignTeacher}
         departmentList={tableData}
+        loading={isLoading}
       />
     </div>
   );

@@ -18,7 +18,9 @@ import {
   Divider,
   DatePicker,
   message,
-  Popconfirm
+  Popconfirm,
+  Dropdown,
+  Menu
 } from 'antd';
 import dayjs from 'dayjs';
 import React, {useEffect, useRef, useState} from 'react';
@@ -492,7 +494,7 @@ const Classes: React.FC = () => {
                     handleEdit(record.key);
                   }}
                 />
-                <Popconfirm
+                {/* <Popconfirm
                   title={
                     'Are you sure you want to delete class and teacher assign?'
                   }
@@ -522,7 +524,95 @@ const Classes: React.FC = () => {
                     shape="circle"
                     className="action-button"
                   />
-                </Popconfirm>
+                </Popconfirm> */}
+                <Dropdown
+                  overlay={
+                    <Menu>
+                      <Menu.Item key="deleteWithClass">
+                        <Popconfirm
+                          title="Are you sure you want to delete HOD along with the department?"
+                          onConfirm={() => {
+                            void (async () => {
+                              setIsLoading(true);
+                              try {
+                                const response =
+                                  await SchoolManagement.deleteClassAndTeacher(
+                                    record.key
+                                  );
+                                await fetchClassRange();
+                                console.warn(response);
+                                await message.success(response.message);
+                              } catch (error: any) {
+                                await message.error(error?.message);
+                              } finally {
+                                setIsLoading(false);
+                              }
+                            })();
+                          }}
+                          okText="Yes"
+                          cancelText="No"
+                          placement="topRight"
+                        >
+                          <span style={{color: '#ff4d4f'}}>
+                            Delete with class
+                          </span>
+                        </Popconfirm>
+                      </Menu.Item>
+
+                      <Menu.Item key="deleteWithoutClass">
+                        <Popconfirm
+                          title="Are you sure you want to delete only the HOD (keep department)?"
+                          onConfirm={() => {
+                            void (async () => {
+                              setIsLoading(true);
+                              try {
+                                const [classNum, section] =
+                                  record.classSection.split(' - ');
+                                // Assuming you have a different API method for deleting only HOD
+                                const response =
+                                  await SchoolManagement.updateTeachersDetail(
+                                    record.key,
+                                    {
+                                      schoolId: user._id,
+                                      class: parseInt(classNum),
+                                      section,
+                                      classTeacherFirstName: '',
+                                      classTeacherLastName: '',
+                                      classTeacherEmail: '',
+                                      classTeacherMobileNumber: '',
+                                      year: record?.year
+                                    }
+                                  );
+                                await fetchClassRange();
+                                console.warn(response);
+                                await message.success(response.message);
+                              } catch (error: any) {
+                                await message.error(error?.message);
+                              } finally {
+                                setIsLoading(false);
+                              }
+                            })();
+                          }}
+                          okText="Yes"
+                          cancelText="No"
+                          placement="topRight"
+                        >
+                          <span style={{color: '#ff7a00'}}>
+                            Delete Class Teacher Only
+                          </span>
+                        </Popconfirm>
+                      </Menu.Item>
+                    </Menu>
+                  }
+                  trigger={['click']}
+                  placement="bottomRight"
+                >
+                  <Button
+                    icon={<DeleteOutlined />}
+                    shape="circle"
+                    className="action-button"
+                  />
+                </Dropdown>
               </>
             )}
           </Space>

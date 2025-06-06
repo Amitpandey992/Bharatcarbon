@@ -1,8 +1,10 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import {
+  CheckCircleOutlined,
   DeleteOutlined,
   EditOutlined,
-  PlusCircleFilled
+  PlusCircleFilled,
+  XOutlined
 } from '@ant-design/icons';
 import {
   Typography,
@@ -13,50 +15,29 @@ import {
   Row,
   Col,
   Select,
-  Input,
   DatePicker,
   Divider,
-  Form,
   message,
   Popconfirm
 } from 'antd';
 import dayjs from 'dayjs';
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 
 import {ReactComponent as DownloadFileIcon} from '../../assets/icons/File_Download.svg';
-// import sampleExcelFile from '../../assets/samples/student_sample.xlsx';
-import StudentDetailsDrawer from '../../components/Drawer/StudentDetailsDrawer';
 import {useAuth} from '../../context/AuthContext';
 import {CollegeManagementService} from '../../services/collegeManagement.service';
-import {SchoolManagement} from '../../services/schoolManagement.service';
 import {StudentMangementService} from '../../services/studentMangement.service';
-import {
-  ClassBySectionType,
-  departmentType,
-  studentPayloadType,
-  studentType
-} from '../../shared/types';
+import {departmentType, studentType} from '../../shared/types';
 
 const {Title} = Typography;
 const {Option} = Select;
 
-// Define interface for student data
-interface StudentData {
-  key: string;
-  firstName: string;
-  lastName: string;
-  studentId: string;
-  email: string;
-  mobile: string;
-  isNew?: boolean;
-}
-
 const createNewStudent = {
-  firstName: 'First Name',
-  lastName: 'Last Name',
-  _id: 'Student Id',
-  email: 'someone@email.com',
-  mobileNumber: 'Mobile No.',
+  firstName: '',
+  lastName: '',
+  _id: '',
+  email: '',
+  mobileNumber: '',
   schoolCollegeId: '',
   isNew: true
 };
@@ -65,12 +46,9 @@ const createNewStudent = {
 const getCurrentAcademicYear = (): string => {
   const currentDate = new Date();
   const currentYear = currentDate.getFullYear();
-  const currentMonth = currentDate.getMonth(); // 0-based (0 = January, 11 = December)
+  const currentMonth = currentDate.getMonth();
 
-  // Academic year typically starts in April (month 3) or July (month 6)
-  // Adjust this logic based on your academic year start month
   if (currentMonth >= 3) {
-    // April onwards
     return `${currentYear} - ${(currentYear + 1).toString().slice(-2)}`;
   } else {
     return `${currentYear - 1} - ${currentYear.toString().slice(-2)}`;
@@ -78,25 +56,151 @@ const getCurrentAcademicYear = (): string => {
 };
 
 const CollegeStudents: React.FC = () => {
-  // Sample data for the table
-  const [drawerOpen, setDrawerOpen] = React.useState(false);
   const [studentsData, setStudentsData] = useState<studentType[]>([
     createNewStudent
   ]);
+  const [editingKey, setEditingKey] = useState<string>('');
   const [loading, setLoading] = useState<boolean>(false);
-  const [createStudentLoading, setCreateStudentLoading] =
-    useState<boolean>(false);
-  const [currentEditingStudent, setCurrentEditingStudent] =
-    useState<studentType | null>(null);
   const [selectedYear, setSelectedYear] = useState<string>(
     getCurrentAcademicYear()
   );
   const [selectedDepartment, setSelectedDepartment] = useState<string>();
   const [departments, setDepartments] = useState<departmentType[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(false);
-
-  const [studentForm] = Form.useForm();
   const {currentLoggedInData} = useAuth();
+  const editRef = useRef<HTMLInputElement>(null);
+
+  const handleEdit = (key: string) => {
+    setEditingKey(key);
+    setTimeout(() => {
+      editRef.current?.focus();
+    }, 0);
+  };
+
+  const validateStudentDetails = async (record: any) => {
+    const {firstName, lastName, email, mobileNumber} = record;
+
+    console.warn('record', record);
+
+    // Check if all required fields are filled
+    if (!firstName || firstName.trim() === '') {
+      await message.error('First name is required');
+
+      return false;
+    }
+
+    if (!lastName || lastName.trim() === '') {
+      await message.error('Last name is required');
+
+      return false;
+    }
+
+    if (!email || email.trim() === '') {
+      await message.error('Official email is required');
+
+      return false;
+    }
+    mobileNumber.toString();
+    if (!mobileNumber || mobileNumber?.trim() === '') {
+      await message.error('Mobile number is required');
+
+      return false;
+    }
+
+    // Validate email format
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      await message.error('Please enter a valid email address');
+
+      return false;
+    }
+
+    // Validate mobile number format (assuming 10 digits)
+    const mobileRegex = /^[0-9]{10}$/;
+    if (!mobileRegex.test(mobileNumber)) {
+      await message.error('Please enter a valid 10-digit mobile number');
+
+      return false;
+    }
+
+    // Validate name format (only letters and spaces)
+    const nameRegex = /^[a-zA-Z\s]+$/;
+    if (!nameRegex.test(firstName)) {
+      await message.error('First name should contain only letters and spaces');
+
+      return false;
+    }
+
+    if (!nameRegex.test(lastName)) {
+      await message.error('Last name should contain only letters and spaces');
+
+      return false;
+    }
+
+    return true;
+  };
+
+  const addNewStudent = async (values: any) => {
+    const validate = await validateStudentDetails(values);
+    if (!validate) {
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const data = {
+        firstName: values.firstName,
+        lastName: values.lastName,
+        email: values.email,
+        mobileNumber: values.mobileNumber,
+        year: selectedYear,
+        departmentName: selectedDepartment,
+        schoolCollegeId: currentLoggedInData?.institute?.schoolCollegeId
+      };
+      // Create new student
+      const response = await StudentMangementService.createStudent(data);
+      setStudentsData([createNewStudent]);
+      await fetchStudents();
+      await message.success('Student Created Successfully');
+    } catch (error) {
+      console.error('Error saving student:', error);
+      await message.error('Error creating student');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleEditStudent = async (values: any) => {
+    console.warn('student data:', values);
+    setLoading(true);
+
+    try {
+      const data = {
+        firstName: values.firstName,
+        lastName: values.lastName,
+        email: values.email,
+        mobileNumber: values.mobileNumber,
+        schoolCollegeId: currentLoggedInData?.institute?.schoolCollegeId
+      };
+      // Create new student
+      const response = await StudentMangementService.updateStudent(
+        values._id,
+        data
+      );
+      setStudentsData([createNewStudent]);
+      setEditingKey('');
+      await fetchStudents();
+      await message.success('Student updated Successfully');
+    } catch (error: any) {
+      console.error('Error saving student:', error);
+      void message.error({
+        content: `Error saving student: ${error?.message || 'Unknown error'}`,
+        duration: 3 // Auto dismiss after 3 seconds
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
 
   // Define columns for student table
   const columns = [
@@ -104,138 +208,220 @@ const CollegeStudents: React.FC = () => {
       title: 'First Name',
       dataIndex: 'firstName',
       key: 'firstName',
-      render: (text: string, record: studentType) =>
-        record?.isNew ? (
-          <Input
+      render: (text: string, record: studentType) => {
+        const isEditing = record._id === editingKey;
+
+        return isEditing ? (
+          <input
+            ref={editRef}
+            value={text}
+            style={{height: '20px'}}
             placeholder="First Name"
-            bordered={false}
-            style={{padding: 0}}
-            disabled
+            onChange={(e) => {
+              const newData = studentsData.map((item) => {
+                if (item._id === record._id) {
+                  return {...item, firstName: e.target.value};
+                }
+
+                return item;
+              });
+              setStudentsData(newData);
+            }}
           />
         ) : (
           text
-        )
+        );
+      }
     },
     {
       title: 'Last Name',
       dataIndex: 'lastName',
       key: 'lastName',
-      render: (text: string, record: studentType) =>
-        record?.isNew ? (
-          <Input
+      render: (text: string, record: studentType) => {
+        const isEditing = record._id === editingKey;
+
+        return isEditing ? (
+          <input
+            value={text}
+            style={{height: '20px'}}
             placeholder="Last Name"
-            bordered={false}
-            style={{padding: 0}}
-            disabled
+            onChange={(e) => {
+              const newData = studentsData.map((item) => {
+                if (item._id === record._id) {
+                  return {...item, lastName: e.target.value};
+                }
+
+                return item;
+              });
+              setStudentsData(newData);
+            }}
           />
         ) : (
           text
-        )
+        );
+      }
     },
     {
       title: 'Student Id',
       dataIndex: '_id',
       key: '_id',
-      render: (text: string, record: studentType) =>
-        record.isNew ? (
-          <Input
+      render: (text: string, record: studentType) => {
+        const isEditing = record._id === editingKey;
+
+        return isEditing ? (
+          <input
+            value={text}
+            style={{height: '20px'}}
             placeholder="Student Id"
-            bordered={false}
-            style={{padding: 0}}
             disabled
           />
         ) : (
           text
-        )
+        );
+      }
     },
     {
       title: 'Official Email Id',
       dataIndex: 'email',
       key: 'email',
-      render: (text: string, record: studentType) =>
-        record.isNew ? (
-          <Input
-            placeholder="someone@email.com"
-            bordered={false}
-            style={{padding: 0}}
-            disabled
+      render: (text: string, record: studentType) => {
+        const isEditing = record._id === editingKey;
+
+        return isEditing ? (
+          <input
+            value={text}
+            style={{height: '20px'}}
+            placeholder="Official Email Id"
+            onChange={(e) => {
+              const newData = studentsData.map((item) => {
+                if (item._id === record._id) {
+                  return {...item, email: e.target.value};
+                }
+
+                return item;
+              });
+              setStudentsData(newData);
+            }}
           />
         ) : (
           text
-        )
+        );
+      }
     },
     {
       title: 'Mobile No.',
       dataIndex: 'mobileNumber',
       key: 'mobileNumber',
-      render: (text: string, record: studentType) =>
-        record.isNew ? (
-          <Input
+      render: (text: string, record: studentType) => {
+        const isEditing = record._id === editingKey;
+
+        return isEditing ? (
+          <input
+            value={text}
+            style={{height: '20px'}}
             placeholder="Mobile No."
-            bordered={false}
-            style={{padding: 0}}
-            disabled
+            onChange={(e) => {
+              const newData = studentsData.map((item) => {
+                if (item._id === record._id) {
+                  return {...item, mobileNumber: e.target.value};
+                }
+
+                return item;
+              });
+              setStudentsData(newData);
+            }}
           />
         ) : (
           text
-        )
+        );
+      }
     },
     {
       title: 'Action',
       key: 'action',
-      render: (_: any, record: studentType) =>
-        record.isNew ? (
-          <Button
-            type="primary"
-            shape="circle"
-            icon={<PlusCircleFilled />}
-            style={{
-              backgroundColor: '#52c41a',
-              borderColor: '#52c41a'
-            }}
-            onClick={drwarerOpen}
-            disabled={departments.length === 0}
-          />
-        ) : (
-          <>
-            <Button
-              icon={<EditOutlined />}
-              shape="circle"
-              className="action-button"
-              onClick={() => {
-                handleEditStudent(record);
-              }}
-            />
-            <Popconfirm
-              title={'Are you sure you want to delete student?'}
-              onConfirm={() => {
-                void (async () => {
-                  setIsLoading(true);
-                  try {
-                    const response =
-                      await StudentMangementService.deleteStudent(record._id);
-                    setStudentsData([createNewStudent]);
-                    await fetchStudents();
-                    await message.success(response.message);
-                  } catch (error: any) {
-                    await message.error(error?.message);
-                  } finally {
-                    setIsLoading(false);
-                  }
-                })();
-              }}
-              okText={'yes'}
-              cancelText={'No'}
-              placement="topRight"
-            >
+      render: (_: any, record: studentType) => {
+        const isEditing = record._id === editingKey;
+
+        return (
+          <Space size="middle" align="center">
+            {record.isNew ? (
               <Button
-                icon={<DeleteOutlined />}
+                type="primary"
                 shape="circle"
-                className="action-button"
+                icon={<PlusCircleFilled />}
+                style={{
+                  backgroundColor: '#52c41a',
+                  borderColor: '#52c41a'
+                }}
+                onClick={() => {
+                  void addNewStudent(record);
+                }}
+                disabled={departments.length === 0}
               />
-            </Popconfirm>
-          </>
-        )
+            ) : !isEditing ? (
+              <>
+                <Button
+                  icon={<EditOutlined />}
+                  shape="circle"
+                  className="action-button"
+                  onClick={() => {
+                    handleEdit(record._id);
+                  }}
+                />
+                <Popconfirm
+                  title={'Are you sure you want to delete student?'}
+                  onConfirm={() => {
+                    void (async () => {
+                      setIsLoading(true);
+                      try {
+                        const response =
+                          await StudentMangementService.deleteStudent(
+                            record._id
+                          );
+                        setStudentsData([createNewStudent]);
+                        await fetchStudents();
+                        await message.success(response.message);
+                      } catch (error: any) {
+                        await message.error(error?.message);
+                      } finally {
+                        setIsLoading(false);
+                      }
+                    })();
+                  }}
+                  okText={'yes'}
+                  cancelText={'No'}
+                  placement="topRight"
+                >
+                  <Button
+                    icon={<DeleteOutlined />}
+                    shape="circle"
+                    className="action-button"
+                  />
+                </Popconfirm>
+              </>
+            ) : (
+              <>
+                <Button
+                  icon={<CheckCircleOutlined />}
+                  shape="circle"
+                  className="action-button"
+                  onClick={() => {
+                    void handleEditStudent(record);
+                  }}
+                />
+                <Button
+                  icon={<XOutlined />}
+                  shape="circle"
+                  className="action-button"
+                  onClick={() => {
+                    setEditingKey('');
+                  }}
+                />
+              </>
+            )}
+          </Space>
+        );
+      }
     }
   ];
 
@@ -248,80 +434,6 @@ const CollegeStudents: React.FC = () => {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-  };
-
-  const drwarerOpen = () => {
-    setCurrentEditingStudent(null);
-    setDrawerOpen(true);
-    // Optionally set current teacher here if needed
-  };
-
-  const handleEditStudent = (student: studentType) => {
-    setCurrentEditingStudent(student);
-
-    // Pre-populate the form with existing student data
-    studentForm.setFieldsValue({
-      firstName: student.firstName,
-      lastName: student.lastName,
-      email: student.email,
-      mobileNumber: student.mobileNumber
-    });
-
-    setDrawerOpen(true);
-  };
-
-  // Handler for closing the drawer
-  const onDrawerClose = () => {
-    studentForm.resetFields();
-    setCurrentEditingStudent(null);
-    setDrawerOpen(false);
-  };
-
-  const handleFormSubmit = async (values: studentPayloadType) => {
-    console.warn('student data:', values);
-    setCreateStudentLoading(true);
-
-    try {
-      if (currentEditingStudent && !currentEditingStudent.isNew) {
-        // Update existing student
-        values.schoolCollegeId =
-          currentLoggedInData?.institute?.schoolCollegeId;
-        const response = await StudentMangementService.updateStudent(
-          currentEditingStudent._id,
-          values
-        );
-
-        // Update the student in the state
-        setStudentsData((prevStudents) =>
-          prevStudents.map((student) =>
-            student._id === currentEditingStudent._id
-              ? {...student, ...response.data}
-              : student
-          )
-        );
-        await message.success('Student Updated Successfully');
-      } else {
-        const data = {
-          ...values,
-          year: selectedYear,
-          departmentName: selectedDepartment,
-          schoolCollegeId: currentLoggedInData?.institute?.schoolCollegeId
-        };
-        // Create new student
-        const response = await StudentMangementService.createStudent(data);
-        setStudentsData((prevStudents) => [response.data, ...prevStudents]);
-        await message.success('Student Created Successfully');
-      }
-    } catch (error: any) {
-      console.error('Error saving student:', error);
-      void message.error({
-        content: `Error saving student: ${error?.message || 'Unknown error'}`,
-        duration: 3 // Auto dismiss after 3 seconds
-      });
-    } finally {
-      setCreateStudentLoading(false);
-      onDrawerClose();
-    }
   };
 
   const fetchDepartMent = async () => {
@@ -415,10 +527,8 @@ const CollegeStudents: React.FC = () => {
     }
   }, [selectedDepartment]);
 
-  console.warn('department', departments);
-
   return (
-    <div>
+    <div className="classes-container">
       <Card bordered={false}>
         {/* Header row with title and date selector */}
         <Row justify="space-between" align="middle">
@@ -473,7 +583,7 @@ const CollegeStudents: React.FC = () => {
               >
                 {departments?.map((item) => (
                   <Option key={item.departmentName} value={item.departmentName}>
-                    Department - {item.departmentName}
+                    {item.departmentName}
                   </Option>
                 ))}
               </Select>
@@ -534,9 +644,10 @@ const CollegeStudents: React.FC = () => {
 
         {/* Table component */}
         <Table
+          className="custom-table"
           columns={columns}
           dataSource={studentsData}
-          loading={loading}
+          loading={loading || isLoading}
           pagination={{
             pageSize: 7,
             size: 'default'
@@ -551,18 +662,6 @@ const CollegeStudents: React.FC = () => {
           }}
         />
       </Card>
-      <StudentDetailsDrawer
-        visible={drawerOpen}
-        onClose={onDrawerClose}
-        form={studentForm}
-        loading={createStudentLoading}
-        currentEditingStudent={currentEditingStudent}
-        onSubmit={() => {
-          void handleFormSubmit(studentForm.getFieldsValue());
-        }}
-        // onAssign={handleAssign}
-        // currentTeacher="Amit Kumar"
-      />
     </div>
   );
 };

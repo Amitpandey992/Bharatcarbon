@@ -17,7 +17,9 @@ import {
   Divider,
   DatePicker,
   message,
-  Popconfirm
+  Popconfirm,
+  Dropdown,
+  Menu
 } from 'antd';
 import {useForm} from 'antd/es/form/Form';
 import dayjs from 'dayjs';
@@ -377,38 +379,88 @@ const Department: React.FC = () => {
                     handleEdit(record._id);
                   }}
                 />
-                <Popconfirm
-                  title={
-                    'Are you sure you want to delete department and HOD assigned?'
+                <Dropdown
+                  overlay={
+                    <Menu>
+                      <Menu.Item key="deleteWithDept">
+                        <Popconfirm
+                          title="Are you sure you want to delete HOD along with the department?"
+                          onConfirm={() => {
+                            void (async () => {
+                              setIsLoading(true);
+                              try {
+                                const response =
+                                  await DepartmentManagementService.deleteHodAndDepartment(
+                                    record._id
+                                  );
+                                await fetchDepartments();
+                                console.warn(response);
+                                await message.success(response.message);
+                              } catch (error: any) {
+                                await message.error(error?.message);
+                              } finally {
+                                setIsLoading(false);
+                              }
+                            })();
+                          }}
+                          okText="Yes"
+                          cancelText="No"
+                          placement="topRight"
+                        >
+                          <span style={{color: '#ff4d4f'}}>
+                            Delete with Department
+                          </span>
+                        </Popconfirm>
+                      </Menu.Item>
+
+                      <Menu.Item key="deleteWithoutDept">
+                        <Popconfirm
+                          title="Are you sure you want to delete only the HOD (keep department)?"
+                          onConfirm={() => {
+                            void (async () => {
+                              setIsLoading(true);
+                              try {
+                                // Assuming you have a different API method for deleting only HOD
+                                const response =
+                                  await DepartmentManagementService.addHodInfo({
+                                    _id: record._id,
+                                    collegeId: record.collegeId,
+                                    departmentName: record.departmentName,
+                                    firstName: '',
+                                    lastName: '',
+                                    officialEmailId: '',
+                                    mobileNumber: ''
+                                  });
+                                await fetchDepartments();
+                                console.warn(response);
+                                await message.success(response.message);
+                              } catch (error: any) {
+                                await message.error(error?.message);
+                              } finally {
+                                setIsLoading(false);
+                              }
+                            })();
+                          }}
+                          okText="Yes"
+                          cancelText="No"
+                          placement="topRight"
+                        >
+                          <span style={{color: '#ff7a00'}}>
+                            Delete HOD Only
+                          </span>
+                        </Popconfirm>
+                      </Menu.Item>
+                    </Menu>
                   }
-                  onConfirm={() => {
-                    void (async () => {
-                      setIsLoading(true);
-                      try {
-                        const response =
-                          await DepartmentManagementService.deleteHodAndDepartment(
-                            record._id
-                          );
-                        await fetchDepartments();
-                        console.warn(response);
-                        await message.success(response.message);
-                      } catch (error: any) {
-                        await message.error(error?.message);
-                      } finally {
-                        setIsLoading(false);
-                      }
-                    })();
-                  }}
-                  okText={'yes'}
-                  cancelText={'No'}
-                  placement="topRight"
+                  trigger={['click']}
+                  placement="bottomRight"
                 >
                   <Button
                     icon={<DeleteOutlined />}
                     shape="circle"
                     className="action-button"
                   />
-                </Popconfirm>
+                </Dropdown>
               </>
             )}
           </Space>

@@ -7,9 +7,10 @@ const {Option} = Select;
 interface CollegePermissionDrawerProps {
   visible: boolean;
   onClose: () => void;
-  onAssign: (newTeacher: string) => void;
+  onAssign: (departmentId: string, newTeacherId: string) => Promise<void>;
   currentTeacher: any;
   departmentList: any[];
+  loading: boolean;
 }
 
 const CollegePermissionDrawer: React.FC<CollegePermissionDrawerProps> = ({
@@ -17,15 +18,19 @@ const CollegePermissionDrawer: React.FC<CollegePermissionDrawerProps> = ({
   onClose,
   onAssign,
   currentTeacher,
-  departmentList
+  departmentList,
+  loading
 }) => {
   console.warn('currentTeacher', currentTeacher);
   console.warn('departmentList', departmentList);
   const [selectedTeacher, setSelectedTeacher] = useState(null);
 
-  const handleAssign = () => {
+  const handleAssign = async () => {
+    const selectTeacher = departmentList.find(
+      (teacher) => teacher._id === selectedTeacher
+    );
     if (selectedTeacher) {
-      onAssign(selectedTeacher);
+      await onAssign(currentTeacher._id, selectTeacher);
       setSelectedTeacher(null);
       onClose();
     }
@@ -68,8 +73,11 @@ const CollegePermissionDrawer: React.FC<CollegePermissionDrawerProps> = ({
           <Button
             type="primary"
             className="assign-button"
-            onClick={handleAssign}
+            onClick={() => {
+              void handleAssign();
+            }}
             disabled={!selectedTeacher}
+            loading={loading}
             style={{backgroundColor: '#435B37'}}
           >
             Assign
@@ -103,15 +111,25 @@ const CollegePermissionDrawer: React.FC<CollegePermissionDrawerProps> = ({
             onChange={setSelectedTeacher}
             size="large"
           >
-            {departmentList.map((teacher) => (
-              <Option key={teacher._id} value={teacher._id}>
-                {teacher.firstName
-                  ? teacher.firstName + ' ' + teacher.lastName
-                  : teacher?.classTeacherFirstName +
-                    ' ' +
-                    teacher?.classTeacherLastName}
-              </Option>
-            ))}
+            {departmentList.map((teacher): any => {
+              if (teacher?.firstName || teacher?.classTeacherFirstName) {
+                return (
+                  <Option
+                    key={teacher._id}
+                    value={teacher._id}
+                    disabled={teacher?._id === currentTeacher?._id}
+                  >
+                    {teacher.firstName
+                      ? teacher.firstName + ' ' + teacher.lastName
+                      : teacher?.classTeacherFirstName +
+                        ' ' +
+                        teacher?.classTeacherLastName}
+                  </Option>
+                );
+              }
+
+              return null;
+            })}
           </Select>
         </div>
       </div>
