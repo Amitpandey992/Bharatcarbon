@@ -1,11 +1,13 @@
 /* eslint-disable max-len */
-import {CaretDownOutlined, CaretUpOutlined} from '@ant-design/icons';
 import {Menu as MenuAnt, MenuProps} from 'antd';
 import React, {useEffect} from 'react';
-// import {useTranslation} from 'react-i18next';
 import {Link, useLocation, useNavigate} from 'react-router-dom';
 
-import {ReactComponent as Admin} from '../../assets/icons/Admin.svg';
+import {ReactComponent as Building} from '../../assets/icons/Building_04.svg';
+import {ReactComponent as Down} from '../../assets/icons/Caret_Down_SM.svg';
+import {ReactComponent as Right} from '../../assets/icons/Chevron_Right_MD.svg';
+import {ReactComponent as House} from '../../assets/icons/House_01.svg';
+import {ReactComponent as Leaf} from '../../assets/icons/Leaf.svg';
 import {useAuth} from '../../context/AuthContext';
 import TranslatedText from '../../libraries/I18N/TranslatedText';
 
@@ -15,7 +17,6 @@ const Menu: React.FC<{
 }> = ({setOpenKeys, openKeys}) => {
   const navigate = useNavigate();
   const location = useLocation();
-  // const {t} = useTranslation();
   const {user} = useAuth();
   const currentLoggedInData = JSON.parse(
     localStorage.getItem('currentLoggedInData') ?? '{}'
@@ -26,12 +27,11 @@ const Menu: React.FC<{
       : user?.role_id === 2
         ? 'schoolAdmin'
         : 'teacherAdmin';
-  // console.warn(currentLoggedInData?.institutionType);
 
   const sideNav = [
     {
       key: 'Home',
-      icon: <Admin className="icon" style={{textAlign: 'center'}} />,
+      icon: <House className="icon" style={{textAlign: 'center'}} />,
       label: <TranslatedText translationKey="Home" />,
       route: '/home',
       disabled: false,
@@ -39,6 +39,7 @@ const Menu: React.FC<{
     },
     {
       key: 'Create-Institute',
+      icon: <House className="icon" style={{textAlign: 'center'}} />,
       label: (
         <Link to={'/Create-Institute'}>
           <TranslatedText translationKey="Create-Institute" />
@@ -48,6 +49,7 @@ const Menu: React.FC<{
     },
     {
       key: 'Students',
+      icon: <House className="icon" style={{textAlign: 'center'}} />,
       label: (
         <Link to={'/Students'}>
           <TranslatedText translationKey="Students" />
@@ -57,7 +59,7 @@ const Menu: React.FC<{
     },
     {
       key: 'Institution Management',
-      icon: <Admin className="icon" style={{textAlign: 'center'}} />,
+      icon: <Building className="icon" style={{textAlign: 'center'}} />,
       label: <TranslatedText translationKey="Institution Management" />,
       route: '/Institution',
       disabled: false,
@@ -130,7 +132,7 @@ const Menu: React.FC<{
     },
     {
       key: 'Sustainability Metrics',
-      icon: <Admin className="icon" style={{textAlign: 'center'}} />,
+      icon: <Leaf className="icon" style={{textAlign: 'center'}} />,
       label: <TranslatedText translationKey="Sustainability Metrics" />,
       route: '/Sustainability',
       disabled: false,
@@ -217,7 +219,7 @@ const Menu: React.FC<{
         openKeys={openKeys}
         onOpenChange={onOpenChange}
         expandIcon={({isOpen}) => {
-          return isOpen ? <CaretUpOutlined /> : <CaretDownOutlined />;
+          return isOpen ? <Down /> : <Right />;
         }}
         selectedKeys={location.pathname.split('/')}
         className="menu"

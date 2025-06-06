@@ -2,10 +2,29 @@
   min-height: 100vh;
 }
 
+.ant-input-password {
+  border: 1px solid #d9d9d9 !important;
+  border-radius: 1rem !important;
+  background: var(--Neutrals-White, #fff) !important;
+  box-shadow: none !important;
+}
+
+.ant-input:focus,
+.ant-input-password input:focus {
+  border-color: #d9d9d9 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
 .content {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.eye {
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
 .login-logo-main-container {
@@ -28,8 +47,8 @@
 }
 
 .login-logo {
-  height: 64px;
-  width: 159px;
+  height: 4rem;
+  width: 9.9375rem;
 }
 
 .login-form-container {
@@ -56,7 +75,7 @@
 .login-title {
   color: #404252;
   color: var(--Neutrals-700, #404252);
-  font-size: 32px;
+  font-size: 2rem;
   font-style: normal;
   font-weight: 700;
   line-height: 120%;
@@ -65,13 +84,13 @@
 .form-item {
   margin-bottom: 1.5rem;
   font-weight: 500;
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 120%;
   letter-spacing: 0%;
   color: #5b5d6b;
-  height: 56px;
+  height: 3.5rem;
   align-self: stretch;
-  border-radius: 16px;
+  border-radius: 1rem;
   background: var(--Neutrals-White, #fff);
 }
 
@@ -119,9 +138,10 @@
 
 .quote-container {
   text-align: center;
-  margin-bottom: 2rem;
+  margin-bottom: -0.5rem;
   position: relative;
   max-width: 80%;
+  margin-top: 2rem;
 }
 
 .quote-marks {
@@ -144,18 +164,16 @@
 }
 
 .illustration-container {
-  max-width: 80%;
-  margin-top: 2rem;
-  position: relative;
+  width: 44.25rem;
+  height: 64rem;
+  flex-shrink: 0;
 }
 
 .illustration {
-  width: 100%;
-  max-width: 400px;
-  height: auto;
+  width: 40.4375rem;
+  height: 30.375rem;
 }
 
-/* Adding green dots in the background of the illustration section */
 .illustration-section::after {
   content: '';
   position: absolute;
@@ -163,8 +181,7 @@
   right: 0;
   bottom: 0;
   left: 0;
-  // background-image: radial-gradient(#e0f2e9 15%, transparent 15%);
-  background-size: 30px 30px;
+  background-size: 1.875rem 1.875rem;
   background-position: 0 0;
   opacity: 0.5;
   z-index: 0;
@@ -173,4 +190,118 @@
 .illustration-container,
 .quote-container {
   z-index: 1;
+}
+
+// Responsive breakpoints
+@media (max-width: 75rem) {
+  // 1200px
+  .login-logo-main-container {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .login-section {
+    padding: 1.5rem;
+  }
+
+  .login-form-container,
+  .login-form {
+    width: 100%;
+    max-width: 30rem;
+    height: auto;
+  }
+
+  .login-button {
+    width: 100%;
+    max-width: 30rem;
+  }
+
+  .illustration-container {
+    width: 100%;
+    max-width: 35rem;
+    height: auto;
+  }
+
+  .illustration {
+    width: 100%;
+    height: auto;
+    max-width: 35rem;
+  }
+}
+
+@media (max-width: 48rem) {
+  // 768px
+  .login-section {
+    padding: 1rem;
+  }
+
+  .login-logo {
+    height: 3rem;
+    width: 7.5rem;
+  }
+
+  .login-form-container,
+  .login-form {
+    max-width: 100%;
+    gap: 1rem;
+  }
+
+  .login-title {
+    font-size: 1.5rem;
+  }
+
+  .quote-text {
+    font-size: 1.2rem;
+  }
+
+  .quote-marks {
+    font-size: 3rem;
+  }
+
+  .illustration-container {
+    max-width: 25rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  // 480px
+  .login-section {
+    padding: 0.5rem;
+  }
+
+  .login-logo {
+    height: 2.5rem;
+    width: 6rem;
+  }
+
+  .login-title {
+    font-size: 1.25rem;
+  }
+
+  .form-item {
+    font-size: 0.75rem;
+    height: 3rem;
+  }
+
+  .input-field {
+    height: 3rem;
+  }
+
+  .login-button {
+    height: 2.8rem;
+    font-size: 0.875rem;
+  }
+
+  .quote-text {
+    font-size: 1rem;
+  }
+
+  .quote-marks {
+    font-size: 2rem;
+  }
+
+  .illustration-container {
+    max-width: 20rem;
+  }
 }

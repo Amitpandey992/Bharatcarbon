@@ -2,32 +2,37 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
 
 .permission-container {
-  padding: 16px;
-
-  .header-row {
-    margin-bottom: 16px;
-  }
-
-  .title-main {
+  .title-main-permission {
     margin-bottom: 0;
-    font-weight: 600;
-    color: #333;
+    color: var(--Neutrals-800, #282a3a);
+    font-family: Montserrat;
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 120%; /* 1.2rem */
   }
 
   .title-sub {
-    margin-bottom: 16px;
-    font-weight: 500;
-    color: #333;
+    margin-bottom: 2rem;
+    color: var(--Neutrals-800, #282a3a);
+    font-family: Montserrat;
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 120%;
   }
 
   .custom-datepicker {
+    border-radius: 0.5rem;
+    border: 1px solid var(--Neutrals-200, #d2d4da);
+    background: var(--Neutrals-100, #f3f4f8);
+
     width: 140px;
     border-radius: 4px;
-    border: 1px solid #d9d9d9;
 
     &:hover,
     &:focus {
-      border-color: #40a9ff;
+      border-color: none;
     }
   }
 
@@ -122,36 +127,6 @@
     }
   }
 }
-
-// Drawer styles for PermissionDrawer component
-// .permission-drawer {
-//   .ant-drawer-body {
-//     padding: 24px;
-//   }
-
-//   .drawer-title {
-//     font-weight: 600;
-//     margin-bottom: 24px;
-//   }
-
-//   .drawer-section {
-//     margin-bottom: 24px;
-//   }
-
-//   .drawer-footer {
-//     position: absolute;
-//     bottom: 0;
-//     width: 100%;
-//     border-top: 1px solid #e8e8e8;
-//     padding: 16px 24px;
-//     text-align: right;
-//     background: #fff;
-
-//     button {
-//       margin-left: 8px;
-//     }
-//   }
-// }
 
 // Calendar icon in DatePicker
 .ant-picker-suffix {

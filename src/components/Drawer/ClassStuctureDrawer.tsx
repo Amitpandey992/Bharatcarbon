@@ -5,7 +5,6 @@ import {
   CloseOutlined,
   CheckOutlined,
   PlusOutlined,
-  DeleteOutlined,
   LoadingOutlined
 } from '@ant-design/icons';
 import {Drawer, Input, Select, Button} from 'antd';
@@ -15,6 +14,8 @@ import {useAuth} from '../../context/AuthContext';
 import {useMessageContext} from '../../context/MessageContext';
 import {SchoolManagement} from '../../services/schoolManagement.service';
 import {CreateClassStructureRequest} from '../../shared/types';
+
+import {ReactComponent as Trash} from './../../assets/icons/Trash_Empty1.svg';
 
 const {Option} = Select;
 
@@ -243,14 +244,7 @@ const ClassStructureDrawer: React.FC<ClassStructureDrawerProps> = ({
       <div className="drawer-content">
         <div className="form-group">
           <label className="form-label">Select a class range:</label>
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              width: '100%' // allow full width
-            }}
-          >
+          <div className="classStucture-input-container-div">
             <Input
               value={classFrom === null ? '' : classFrom}
               onChange={(e) => {
@@ -306,25 +300,8 @@ const ClassStructureDrawer: React.FC<ClassStructureDrawerProps> = ({
           )}
         </div>
         {classRange.map((range, index) => (
-          <div
-            key={index}
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              borderRadius: '8px',
-              border: '1px solid var(--Neutrals-200, #D2D4DA)',
-              background: 'var(--Neutrals-100, #F3F4F8)',
-              padding: '5px',
-              marginBottom: '8px'
-            }}
-          >
-            <div
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                gap: '10px'
-              }}
-            >
+          <div key={index} className="class-range-div">
+            <div className="class-range-inner-div">
               <div>
                 Classes {range.from} - {range.to}
               </div>
@@ -333,15 +310,8 @@ const ClassStructureDrawer: React.FC<ClassStructureDrawerProps> = ({
                 {range.sections.map((section) => section.name).join(',')}
               </div>
             </div>
-            <div>
-              <DeleteOutlined
-                style={{
-                  color: '#DA1E28',
-                  width: '24px',
-                  height: '24px',
-                  flexShrink: 0,
-                  cursor: 'pointer'
-                }}
+            <div className="classStucture-drawer-trash">
+              <Trash
                 onClick={() => {
                   RemoveClassFromClassRange(index);
                 }}

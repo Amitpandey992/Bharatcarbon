@@ -1,0 +1,73 @@
+.school-institute-container {
+  max-width: 100%;
+  margin: 0;
+  padding: 5px;
+
+  .input-item .ant-form-item-label > label {
+    color: var(--Neutrals-600, #5b5d6b);
+
+    font-family: Montserrat;
+    font-size: 0.875rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 120%;
+  }
+
+  .school-institute-input {
+    height: 3rem;
+  }
+
+  .ant-input:hover,
+  .ant-input:focus {
+    border-color: #9496a1;
+  }
+
+  .school-institute-country-code {
+    background: #f3f4f8;
+    width: 54px;
+    height: 47px;
+    border-radius: 4px;
+  }
+
+  .school-institute-submit-btn {
+    background-color: #9496a1;
+    border-radius: 4px;
+    width: 174px;
+    height: 44px;
+  }
+
+  .school-institute-form-item {
+    margin-top: 24px;
+    text-align: right;
+    margin-bottom: 16px;
+  }
+
+  .ant-input {
+    color: var(--Neutrals-800, #282a3a);
+    font-family: Montserrat;
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 120%;
+  }
+
+  .school-institute-title {
+    color: var(--Neutrals-800, #282a3a);
+    font-family: Montserrat;
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 120%;
+    margin: 0;
+    color: #282a3a;
+  }
+
+  .school-institute-divider {
+    border-bottom: 1px solid var(--Neutrals-200, #d2d4da) !important;
+    width: 100%;
+  }
+
+  .school-institute-card {
+    background-color: #ffffff;
+  }
+}
