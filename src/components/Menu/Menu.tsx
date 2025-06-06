@@ -38,10 +38,10 @@ const Menu: React.FC<{
       role: 'schoolAdmin'
     },
     {
-      key: 'create-class',
+      key: 'Create-Institute',
       label: (
-        <Link to={'/create-school'}>
-          <TranslatedText translationKey="Create Institute" />
+        <Link to={'/Create-Institute'}>
+          <TranslatedText translationKey="Create-Institute" />
         </Link>
       ),
       role: 'superAdmin'

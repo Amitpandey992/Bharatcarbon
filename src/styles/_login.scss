@@ -1,150 +1,176 @@
 .layout {
-    min-height: 100vh;
+  min-height: 100vh;
 }
 
 .content {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .login-logo-main-container {
-    width: 100%;
-    height: 100vh;
-    display: flex;
-    overflow: hidden;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  overflow: hidden;
 }
 
 .login-section {
-    background-color: #f9fafb;
-    padding: 2rem;
-    display: flex;
-    flex-direction: column;
-    position: relative;
+  background-color: #f9fafb;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  position: relative;
 }
 
 .login-logo-container {
-    margin-bottom: 2rem;
+  margin-bottom: 2rem;
 }
 
 .login-logo {
-    height: 64px;
-    width: 159px;
-
+  height: 64px;
+  width: 159px;
 }
 
 .login-form-container {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    max-width: 400px;
+  display: flex;
+  width: 35rem;
+  height: 26.9375rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-shrink: 0;
+  margin-top: 2rem;
+}
+
+.login-form {
+  display: flex;
+  width: 35rem;
+  height: 26.9375rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2rem;
+  flex-shrink: 0;
 }
 
 .login-title {
-    margin-bottom: 1.5rem !important;
-    font-family: Montserrat;
-    font-weight: 700;
-    font-size: 32px;
-    line-height: 120%;
-    letter-spacing: 0%;
-    color: #404252;
-
+  color: #404252;
+  color: var(--Neutrals-700, #404252);
+  font-size: 32px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 120%;
 }
 
 .form-item {
-    margin-bottom: 1.5rem;
-    font-weight: 500;
-    font-size: 14px;
-    line-height: 120%;
-    letter-spacing: 0%;
-    color: #5B5D6B;
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 120%;
+  letter-spacing: 0%;
+  color: #5b5d6b;
+  height: 56px;
+  align-self: stretch;
+  border-radius: 16px;
+  background: var(--Neutrals-White, #fff);
 }
 
 .input-field {
-    padding: 0.75rem !important;
-    border-radius: 4px !important;
+  height: 3.5rem;
+  align-self: stretch;
+  border-radius: 1rem;
+  background: var(--Neutrals-White, #fff);
 }
 
 .login-button {
-    height: 48px !important;
-    font-size: 16px !important;
-    border-radius: 4px !important;
-    background-color: #6b9762 !important;
-    border-color: #6b9762 !important;
-    margin-top: 0.5rem;
-
+  display: flex;
+  padding: 0.875rem 1.25rem;
+  justify-content: center;
+  align-items: center;
+  gap: 0.625rem;
+  flex: 1 0 0;
+  align-self: stretch;
+  border-radius: 0.5rem;
+  background: var(--Light-Green-Shades-Green700, #719a5d);
+  width: 35rem;
+  height: 3.2rem;
+  color: var(--Neutrals-White, #fff);
+  font-family: Montserrat;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 120%;
 }
 
 .login-button:hover {
-    background-color: #5a8251 !important;
-    border-color: #5a8251 !important;
+  background-color: #5a8251 !important;
+  border-color: #5a8251 !important;
 }
 
 .illustration-section {
-    background-color: white;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 2rem;
+  background-color: white;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
 }
 
 .quote-container {
-    text-align: center;
-    margin-bottom: 2rem;
-    position: relative;
-    max-width: 80%;
+  text-align: center;
+  margin-bottom: 2rem;
+  position: relative;
+  max-width: 80%;
 }
 
 .quote-marks {
-    color: #6b9762;
-    font-size: 5rem;
-    line-height: 0;
-    position: absolute;
-    top: -1rem;
-    right: 0;
-    left: 0;
-    text-align: center;
+  color: #6b9762;
+  font-size: 5rem;
+  line-height: 0;
+  position: absolute;
+  top: -1rem;
+  right: 0;
+  left: 0;
+  text-align: center;
 }
 
 .quote-text {
-    font-size: 1.8rem;
-    line-height: 1.3;
-    color: #2E7D32;
-    display: block;
-    margin-top: 2rem;
+  font-size: 1.8rem;
+  line-height: 1.3;
+  color: #2e7d32;
+  display: block;
+  margin-top: 2rem;
 }
 
 .illustration-container {
-    max-width: 80%;
-    margin-top: 2rem;
-    position: relative;
+  max-width: 80%;
+  margin-top: 2rem;
+  position: relative;
 }
 
 .illustration {
-    width: 100%;
-    max-width: 400px;
-    height: auto;
+  width: 100%;
+  max-width: 400px;
+  height: auto;
 }
 
 /* Adding green dots in the background of the illustration section */
 .illustration-section::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    // background-image: radial-gradient(#e0f2e9 15%, transparent 15%);
-    background-size: 30px 30px;
-    background-position: 0 0;
-    opacity: 0.5;
-    z-index: 0;
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  // background-image: radial-gradient(#e0f2e9 15%, transparent 15%);
+  background-size: 30px 30px;
+  background-position: 0 0;
+  opacity: 0.5;
+  z-index: 0;
 }
 
 .illustration-container,
 .quote-container {
-    z-index: 1;
+  z-index: 1;
 }
