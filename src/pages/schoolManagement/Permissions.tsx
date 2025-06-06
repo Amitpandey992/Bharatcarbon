@@ -280,7 +280,7 @@ const Permission: React.FC = () => {
       <Card bordered={false}>
         <Row justify="space-between" align="middle" className="header-row">
           <Col>
-            <Title level={4} className="title-main">
+            <Title level={4} className="title-main-permission">
               Permissions
             </Title>
           </Col>
@@ -306,7 +306,7 @@ const Permission: React.FC = () => {
         <Divider />
 
         <Title level={5} className="title-sub">
-          Lecturer Details & Permissions
+          Teacher Details & Permissions
         </Title>
 
         <Table

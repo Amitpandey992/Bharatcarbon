@@ -20,18 +20,38 @@
     margin-bottom: 16px;
   }
 
-  .custom-datepicker {
-    width: 153px;
-    background-color: #f3f4f8;
-  }
-
   .action-buttons {
+    .classes-btn-secondary {
+      color: var(--Light-Green-Shades-Green700, #719a5d) !important;
+      font-family: Montserrat, sans-serif;
+      font-size: 0.875rem;
+      font-style: normal;
+      font-weight: 500;
+      line-height: 120%;
+      background-color: transparent !important;
+      border-color: var(--Light-Green-Shades-Green700, #719a5d) !important;
+      box-shadow: none !important;
+      padding: 20px !important;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .classes-btn-secondary:hover,
+    .classes-btn-secondary:focus {
+      background-color: #fafafa !important;
+      border-color: var(--Light-Green-Shades-Green700, #719a5d) !important;
+      color: var(--Light-Green-Shades-Green700, #719a5d) !important;
+      box-shadow: none !important;
+    }
+
     .ant-btn {
       padding: 20px !important;
       display: flex;
       align-items: center;
       gap: 8px;
     }
+
     .ant-btn-primary {
       background-color: #435b37;
       border-color: #3e563c;
@@ -45,6 +65,28 @@
       color: #719a5d !important;
       box-shadow: none !important;
     }
+  }
+
+  .action-btn-classes {
+    background-color: transparent !important;
+    border-color: var(--Light-Green-Shades-Green700, #719a5d) !important;
+    color: var(--Light-Green-Shades-Green700, #719a5d) !important;
+    box-shadow: none !important;
+    height: 1rem;
+    width: 1rem;
+    padding: 14px !important;
+  }
+
+  .action-btn-classes:hover,
+  .action-btn-classes:focus {
+    background-color: #fafafa !important;
+    border-color: var(--Light-Green-Shades-Green700, #719a5d) !important;
+    color: var(--Light-Green-Shades-Green700, #719a5d) !important;
+    box-shadow: none !important;
+  }
+
+  .action-btn-classes .anticon {
+    color: var(--Light-Green-Shades-Green700, #719a5d) !important;
   }
 
   .ant-table-wrapper {
@@ -78,12 +120,12 @@
       }
     }
   }
-}
-
-.custom-cell {
-  font-weight: 500;
-  display: inline-block;
-  padding: 4px 8px;
-  border-radius: 4px;
-  background: var(--Light-Green-Shades-Green100, #e1f3d9);
+  .custom-cell {
+    font-weight: 500;
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--Neutrals-200, #d2d4da) !important;
+    background: var(--Light-Green-Shades-Green100, #e1f3d9);
+  }
 }

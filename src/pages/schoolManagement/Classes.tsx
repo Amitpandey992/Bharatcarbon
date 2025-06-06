@@ -1,12 +1,4 @@
-import {
-  PlusOutlined,
-  DownloadOutlined,
-  UploadOutlined,
-  EditOutlined,
-  DeleteOutlined,
-  CheckCircleOutlined,
-  XOutlined
-} from '@ant-design/icons';
+import {PlusOutlined, CloseOutlined} from '@ant-design/icons';
 import {
   Typography,
   Card,
@@ -30,6 +22,12 @@ import {useAuth} from '../../context/AuthContext';
 import {useMessageContext} from '../../context/MessageContext';
 import {SchoolManagement} from '../../services/schoolManagement.service';
 import {updateClassTeacher, ClassTeacherData} from '../../shared/types';
+
+import {ReactComponent as EditWhite} from './../../assets/icons/Edit_Pencil_01.svg';
+import {ReactComponent as Edit} from './../../assets/icons/Edit_Pencil_02.svg';
+import {ReactComponent as FileDownload} from './../../assets/icons/File_Download.svg';
+import {ReactComponent as FileUpload} from './../../assets/icons/File_Upload.svg';
+import {ReactComponent as Trash} from './../../assets/icons/Trash_Empty.svg';
 
 const {Title} = Typography;
 
@@ -467,16 +465,22 @@ const Classes: React.FC = () => {
           <Space size="middle" align="center">
             {isEditing ? (
               <>
-                <CheckCircleOutlined
-                  style={{cursor: 'pointer', fontSize: '18px'}}
+                <Button
+                  shape="circle"
+                  icon={<PlusOutlined />}
+                  style={{cursor: 'pointer', color: 'black'}}
                   onClick={(e) => {
                     e.preventDefault();
                     e.stopPropagation();
                     void updateTeacherDetails(record);
                   }}
+                  className="action-btn-classes"
                 />
-                <XOutlined
-                  style={{cursor: 'pointer', fontSize: '18px'}}
+                <Button
+                  shape="circle"
+                  className="action-btn-classes"
+                  icon={<CloseOutlined />}
+                  style={{cursor: 'pointer', color: 'black'}}
                   onClick={(e) => {
                     e.preventDefault();
                     e.stopPropagation();
@@ -487,9 +491,9 @@ const Classes: React.FC = () => {
             ) : (
               <>
                 <Button
-                  icon={<EditOutlined />}
+                  icon={<Edit />}
                   shape="circle"
-                  className="action-button"
+                  className="action-button action-btn-classes"
                   onClick={() => {
                     handleEdit(record.key);
                   }}
@@ -520,9 +524,9 @@ const Classes: React.FC = () => {
                   placement="topRight"
                 >
                   <Button
-                    icon={<DeleteOutlined />}
+                    icon={<Trash />}
                     shape="circle"
-                    className="action-button"
+                    className="action-button action-btn-classes"
                   />
                 </Popconfirm> */}
                 <Dropdown
@@ -634,32 +638,6 @@ const Classes: React.FC = () => {
     {id: '4', section: 'D'}
   ];
 
-  // if (isLoading) {
-  //   return (
-  //     <div
-  //       style={{
-  //         height: '100vh',
-  //         display: 'flex',
-  //         justifyContent: 'center',
-  //         alignItems: 'center'
-  //       }}
-  //     >
-  //       <Card bordered={false}>
-  //         <Row justify="center" align="middle">
-  //           <Spin
-  //             indicator={
-  //               <LoadingOutlined
-  //                 style={{fontSize: 24, color: 'lightgreen'}}
-  //                 spin
-  //               />
-  //             }
-  //           />
-  //         </Row>
-  //       </Card>
-  //     </div>
-  //   );
-  // }
-
   return (
     <div className="classes-container">
       <Card bordered={false}>
@@ -701,16 +679,19 @@ const Classes: React.FC = () => {
             <Space className="action-buttons">
               <Button
                 type="primary"
-                icon={
-                  tableData.length <= 0 ? <PlusOutlined /> : <EditOutlined />
-                }
+                icon={tableData.length <= 0 ? <PlusOutlined /> : <EditWhite />}
                 onClick={handleButtonClick}
               >
                 {tableData.length <= 0
                   ? 'Create Class Structure'
                   : 'Change Structure'}
               </Button>
-              <Button icon={<DownloadOutlined />} onClick={downloadSampleExcel}>
+              <Button
+                type="default"
+                className="classes-btn-secondary"
+                icon={<FileDownload />}
+                onClick={downloadSampleExcel}
+              >
                 Download Sample
               </Button>
               <input
@@ -726,7 +707,8 @@ const Classes: React.FC = () => {
                 }}
               />
               <Button
-                icon={<UploadOutlined />}
+                icon={<FileUpload />}
+                className="classes-btn-secondary"
                 onClick={() => {
                   document.getElementById('fileInput')?.click();
                 }}

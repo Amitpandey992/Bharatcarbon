@@ -1,8 +1,4 @@
-import {
-  CheckCircleFilled,
-  ArrowRightOutlined,
-  LoadingOutlined
-} from '@ant-design/icons';
+import {ArrowRightOutlined, LoadingOutlined} from '@ant-design/icons';
 import {
   Form,
   Input,
@@ -23,6 +19,8 @@ import {useAuth} from '../../context/AuthContext';
 import {useMessageContext} from '../../context/MessageContext';
 import {SchoolManagement} from '../../services/schoolManagement.service';
 import {InstituteResponse} from '../../shared/types';
+
+import {ReactComponent as CircleCheck} from './../../assets/icons/Circle_Check.svg';
 
 const {Title} = Typography;
 const {Option} = Select;
@@ -128,15 +126,15 @@ const InstitutionInfo: React.FC = () => {
   }
 
   return (
-    <div style={{maxWidth: '100%', margin: '0 ', padding: '5px'}}>
-      <Card bordered={false} style={{backgroundColor: '#FFFFFF'}}>
+    <div className="school-institute-container">
+      <Card bordered={false}>
         <Row
           justify="space-between"
           align="middle"
           style={{marginBottom: '24px'}}
         >
           <Col>
-            <Title level={4} style={{margin: 0, color: '#282A3A'}}>
+            <Title level={4} className="school-institute-title">
               Institution Info
             </Title>
           </Col>
@@ -145,13 +143,12 @@ const InstitutionInfo: React.FC = () => {
               picker="year"
               defaultValue={getDefaultYear()}
               placeholder="2025 - 26"
-              style={{width: '153px', backgroundColor: '#F3F4F8'}}
               className="custom-datepicker"
               disabled
             />
           </Col>
         </Row>
-        <Divider></Divider>
+        <Divider className="school-institute-divider"></Divider>
 
         <Form
           form={form}
@@ -160,6 +157,7 @@ const InstitutionInfo: React.FC = () => {
           onFinish={(value) => {
             void onFinish(value);
           }}
+          requiredMark={false}
         >
           <Form.Item
             name="institutionName"
@@ -169,8 +167,8 @@ const InstitutionInfo: React.FC = () => {
           >
             <Input
               placeholder="Enter institution name"
-              style={{height: '48px'}}
-              suffix={<CheckCircleFilled style={{color: '#52c41a'}} />}
+              className="school-institute-input"
+              suffix={<CircleCheck style={{color: '#52c41a'}} />}
               disabled
             />
           </Form.Item>
@@ -184,7 +182,7 @@ const InstitutionInfo: React.FC = () => {
             className="input-item"
           >
             <Select
-              style={{height: '48px'}}
+              className="school-institute-input"
               placeholder="Select institution type"
               suffixIcon={<ArrowRightOutlined rotate={90} />}
               disabled
@@ -200,7 +198,10 @@ const InstitutionInfo: React.FC = () => {
             rules={[{required: true, message: 'Please enter branch name'}]}
             className="input-item"
           >
-            <Input placeholder="Enter branch name" style={{height: '48px'}} />
+            <Input
+              placeholder="Enter branch name"
+              className="school-institute-input"
+            />
           </Form.Item>
 
           <Form.Item
@@ -208,7 +209,10 @@ const InstitutionInfo: React.FC = () => {
             label="Branch Code (Optional)"
             className="input-item"
           >
-            <Input placeholder="Enter branch code" style={{height: '48px'}} />
+            <Input
+              placeholder="Enter branch code"
+              className="school-institute-input"
+            />
           </Form.Item>
 
           <Form.Item
@@ -218,8 +222,8 @@ const InstitutionInfo: React.FC = () => {
           >
             <Input
               placeholder="Enter address"
-              style={{height: '48px'}}
-              // suffix={<CheckCircleFilled style={{color: '#52c41a'}} />}
+              className="school-institute-input"
+              suffix={<CircleCheck style={{color: '#52c41a'}} />}
             />
           </Form.Item>
 
@@ -234,10 +238,10 @@ const InstitutionInfo: React.FC = () => {
             normalize={(value) => value?.trim()}
           >
             <Input
-              style={{height: '48px'}}
+              className="school-institute-input"
               placeholder="Enter official email"
               disabled
-              // suffix={<CheckCircleFilled style={{color: '#52c41a'}} />}
+              suffix={<CircleCheck style={{color: '#52c41a'}} />}
             />
           </Form.Item>
 
@@ -247,12 +251,7 @@ const InstitutionInfo: React.FC = () => {
                 <Form.Item name="phoneCountryCode" noStyle>
                   <Input
                     defaultValue="+91"
-                    style={{
-                      background: '#F3F4F8',
-                      width: '54px',
-                      height: '47px',
-                      borderRadius: '4px'
-                    }}
+                    className="school-institute-country-code"
                     disabled
                   />
                 </Form.Item>
@@ -271,7 +270,7 @@ const InstitutionInfo: React.FC = () => {
                       height: '47px'
                     }}
                     suffix={
-                      <CheckCircleFilled
+                      <CircleCheck
                         style={{
                           color: '#52c41a',
                           fontSize: '16px'
@@ -285,23 +284,12 @@ const InstitutionInfo: React.FC = () => {
             </Row>
           </Form.Item>
 
-          <Form.Item
-            style={{
-              marginTop: '24px',
-              textAlign: 'right',
-              marginBottom: '16px'
-            }}
-          >
+          <Form.Item className="school-institute-form-item">
             <Button
               type="primary"
               htmlType="submit"
-              style={{
-                backgroundColor: '#9496A1',
-                borderRadius: '4px',
-                width: '174px',
-                height: '44px'
-              }}
               disabled={isLoading}
+              className="school-institute-submit-btn"
             >
               {isLoading ? (
                 <LoadingOutlined />

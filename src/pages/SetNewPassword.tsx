@@ -91,6 +91,7 @@ const SetNewPassword: React.FC = () => {
                 form={form}
                 layout="vertical"
                 className="login-form"
+                requiredMark={false}
                 onFinish={(value: any) => {
                   void onFinish(value);
                 }}
@@ -103,7 +104,16 @@ const SetNewPassword: React.FC = () => {
                   ]}
                   className="form-item"
                 >
-                  <Input className="input-field" />
+                  <Input.Password
+                    className="input-field"
+                    iconRender={(visible) =>
+                      visible ? (
+                        <EyeTwoTone className="eye" />
+                      ) : (
+                        <EyeInvisibleOutlined />
+                      )
+                    }
+                  />
                 </Form.Item>
 
                 <Form.Item

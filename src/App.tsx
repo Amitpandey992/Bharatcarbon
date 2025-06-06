@@ -107,10 +107,10 @@ const App: React.FC = () => {
                       <>
                         <Route
                           path="/"
-                          element={<Navigate to="/create-school" />}
+                          element={<Navigate to="/Create-Institute" />}
                         />
                         <Route
-                          path="/create-school"
+                          path="/Create-Institute"
                           element={<CreateSchool />}
                         />
                       </>

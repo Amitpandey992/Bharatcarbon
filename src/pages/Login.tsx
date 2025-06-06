@@ -6,7 +6,6 @@ import {
 } from '@ant-design/icons';
 import {Form, Input, Button, Typography, Layout, Row, Col} from 'antd';
 import React, {useState} from 'react';
-// import {useNavigate} from 'react-router-dom';
 
 import environmentLogo from '../assets/icons/enviornment-login.svg';
 import quotes from '../assets/icons/quotes.svg';
@@ -18,17 +17,10 @@ const {Content} = Layout;
 const {Title, Text} = Typography;
 
 const Login: React.FC = () => {
-  // states
   const [form] = Form.useForm();
   const {login, user} = useAuth();
   const messageApi = useMessageContext();
-  // const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState<boolean>(false);
-  const currentLoggedInData = JSON.parse(
-    localStorage.getItem('currentLoggedInData') ?? '{}'
-  );
-
-  // console.warn(currentLoggedInData.passwordUpdated);
 
   async function onFinish(values: any) {
     setIsLoading(true);
@@ -38,17 +30,6 @@ const Login: React.FC = () => {
       const loggedInUser = user;
       console.warn(loggedInUser?.role_id);
       setIsLoading(false);
-      if (currentLoggedInData.passwordUpdated || loggedInUser?.role_id === 1) {
-        // if (currentLoggedInData.passwordUpdated || loggedInUser?.role_id === 1) {
-        //   navigate('/');
-        // } else {
-        //   navigate('/setnewpassword');
-        //   await messageApi.open({
-        //     type: 'info',
-        //     content: 'A password sent to your email'
-        //   });
-        // }
-      }
     } catch (error) {
       console.error('login error:', error);
       setIsLoading(false);
@@ -66,7 +47,6 @@ const Login: React.FC = () => {
           errors: ['Invalid email or password']
         }
       ]);
-      form.resetFields();
     }
   }
 
@@ -88,6 +68,7 @@ const Login: React.FC = () => {
                 form={form}
                 layout="vertical"
                 className="login-form"
+                requiredMark={false}
                 onFinish={(value: any) => {
                   void onFinish(value);
                 }}
@@ -101,11 +82,7 @@ const Login: React.FC = () => {
                   className="form-item"
                   normalize={(value) => value?.trim()}
                 >
-                  <Input
-                    className="input-field"
-                    // value={email}
-                    // onChange={(e) => setEmail(e.target.value)}
-                  />
+                  <Input className="input-field" />
                 </Form.Item>
 
                 <Form.Item
@@ -121,8 +98,6 @@ const Login: React.FC = () => {
                     iconRender={(visible) =>
                       visible ? <EyeTwoTone /> : <EyeInvisibleOutlined />
                     }
-                    // value={password}
-                    // onChange={(e) => setPassword(e.target.value)}
                   />
                 </Form.Item>
 
@@ -131,7 +106,6 @@ const Login: React.FC = () => {
                     type="primary"
                     htmlType="submit"
                     className="login-button"
-                    disabled={isLoading}
                   >
                     {isLoading ? <LoadingOutlined /> : 'Login'}
                   </Button>
@@ -142,7 +116,6 @@ const Login: React.FC = () => {
 
           <Col xs={24} md={12} className="illustration-section">
             <div className="quote-container">
-              {/* <Text className="quote-marks">&ldquo; &rdquo;</Text> */}
               <img src={quotes} alt="" />
               <Text className="quote-text">
                 Your path to a cleaner and greener world starts here!
