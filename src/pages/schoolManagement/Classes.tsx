@@ -612,9 +612,9 @@ const Classes: React.FC = () => {
                   placement="bottomRight"
                 >
                   <Button
-                    icon={<DeleteOutlined />}
+                    icon={<Trash />}
                     shape="circle"
-                    className="action-button"
+                    className="action-button action-btn-classes"
                   />
                 </Dropdown>
               </>
