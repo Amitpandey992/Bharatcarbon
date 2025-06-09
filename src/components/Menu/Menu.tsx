@@ -33,7 +33,7 @@ const Menu: React.FC<{
       key: 'Home',
       icon: <House className="icon" style={{textAlign: 'center'}} />,
       label: <TranslatedText translationKey="Home" />,
-      route: '/home',
+      route: '/Home',
       disabled: false,
       role: 'schoolAdmin'
     },

@@ -474,11 +474,11 @@ const Classes: React.FC = () => {
                     e.stopPropagation();
                     void updateTeacherDetails(record);
                   }}
-                  className="action-btn-classes"
+                  // className="action-btn-classes"
                 />
                 <Button
                   shape="circle"
-                  className="action-btn-classes"
+                  // className="action-btn-classes"
                   icon={<CloseOutlined />}
                   style={{cursor: 'pointer', color: 'black'}}
                   onClick={(e) => {
@@ -493,42 +493,11 @@ const Classes: React.FC = () => {
                 <Button
                   icon={<Edit />}
                   shape="circle"
-                  className="action-button action-btn-classes"
+                  className="action-button "
                   onClick={() => {
                     handleEdit(record.key);
                   }}
                 />
-                {/* <Popconfirm
-                  title={
-                    'Are you sure you want to delete class and teacher assign?'
-                  }
-                  onConfirm={() => {
-                    void (async () => {
-                      setIsLoading(true);
-                      try {
-                        const response =
-                          await SchoolManagement.deleteClassAndTeacher(
-                            record.key
-                          );
-                        await fetchClassRange();
-                        await message.success(response.message);
-                      } catch (error: any) {
-                        await message.error(error?.message);
-                      } finally {
-                        setIsLoading(false);
-                      }
-                    })();
-                  }}
-                  okText={'yes'}
-                  cancelText={'No'}
-                  placement="topRight"
-                >
-                  <Button
-                    icon={<Trash />}
-                    shape="circle"
-                    className="action-button action-btn-classes"
-                  />
-                </Popconfirm> */}
                 <Dropdown
                   overlay={
                     <Menu>
@@ -572,7 +541,7 @@ const Classes: React.FC = () => {
                               try {
                                 const [classNum, section] =
                                   record.classSection.split(' - ');
-                                // Assuming you have a different API method for deleting only HOD
+                               
                                 const response =
                                   await SchoolManagement.updateTeachersDetail(
                                     record.key,

@@ -26,6 +26,10 @@ import React, {useState} from 'react';
 
 import StudentDetailsDrawer from '../../components/Drawer/StudentDetailsDrawer';
 
+import {ReactComponent as Bookmark} from './../../assets/icons/bxs-bookmark-star.svg';
+import {ReactComponent as Chart} from './../../assets/icons/bxs-chart.svg';
+import {ReactComponent as UserIcon} from './../../assets/icons/bxs-user.svg';
+
 const {Title, Text} = Typography;
 const {Option} = Select;
 
@@ -52,7 +56,6 @@ const Overview: React.FC = () => {
     setDrawerOpen(false);
   };
 
-  // Demo data
   const studentsData: StudentData[] = [
     {
       key: '1',
@@ -70,22 +73,25 @@ const Overview: React.FC = () => {
       challengesTaken: 6,
       rewardPoints: 530
     }
-    // Additional students could be added here
   ];
 
   const columns: ColumnsType<StudentData> = [
     {
-      title: <Checkbox />,
-      dataIndex: 'checkbox',
-      key: 'checkbox',
-      width: 50,
-      render: (_, record) => <Checkbox />
-    },
-    {
-      title: 'S.No.',
+      title: (
+        <div style={{display: 'flex', alignItems: 'center'}}>
+          <Checkbox style={{marginRight: 8}} />
+          <span>S.No.</span>
+        </div>
+      ),
       dataIndex: 'key',
       key: 'sno',
-      width: 70
+      width: 100,
+      render: (_, record) => (
+        <div style={{display: 'flex', alignItems: 'center'}}>
+          <Checkbox style={{marginRight: 8}} />
+          {record.key}
+        </div>
+      )
     },
     {
       title: 'Student Name & Id',
@@ -186,7 +192,7 @@ const Overview: React.FC = () => {
                   </Title>
                 </Col>
                 <Col>
-                  <UserOutlined style={{fontSize: '36px', color: 'white'}} />
+                  <UserIcon />
                 </Col>
               </Row>
             </Card>
@@ -209,7 +215,7 @@ const Overview: React.FC = () => {
                   </Title>
                 </Col>
                 <Col>
-                  <TrophyOutlined style={{fontSize: '24px', color: 'white'}} />
+                  <Bookmark />
                 </Col>
               </Row>
             </Card>
@@ -232,9 +238,7 @@ const Overview: React.FC = () => {
                   </Title>
                 </Col>
                 <Col>
-                  <LineChartOutlined
-                    style={{fontSize: '24px', color: 'white'}}
-                  />
+                  <Chart />
                 </Col>
               </Row>
             </Card>
@@ -309,9 +313,13 @@ const Overview: React.FC = () => {
         />
       </Card>
 
-      {/* <StudentDetailsDrawer
+      <StudentDetailsDrawer
         visible={drawerOpen}
         onClose={onDrawerClose}
+        form={{} as any}
+        onSubmit={() => {}}
+        loading={false}
+        currentEditingStudent={null}
         studentInfo={{
           name: studentsData[0].name,
           id: studentsData[0].id,
@@ -325,7 +333,7 @@ const Overview: React.FC = () => {
             sister: 'Ms. K'
           }
         }}
-      /> */}
+      />
     </Card>
   );
 };

@@ -56,7 +56,7 @@ const SetNewPassword: React.FC = () => {
           type: 'success',
           content: 'Password Changed Successfully.'
         });
-        navigate('/home');
+        navigate('/Home');
       } else {
         setIsLoading(false);
         await messageApi.open({

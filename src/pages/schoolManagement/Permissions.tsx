@@ -1,5 +1,4 @@
 /* eslint-disable no-console */
-import {EditOutlined} from '@ant-design/icons';
 import {
   Typography,
   Card,
@@ -18,6 +17,8 @@ import React, {useEffect, useState} from 'react';
 import CollegePermissionDrawer from '../../components/Drawer/CollegePermissionDrawer';
 import {useAuth} from '../../context/AuthContext';
 import {SchoolManagement} from '../../services/schoolManagement.service';
+
+import {ReactComponent as Edit} from './../../assets/icons/Edit_Pencil_02.svg';
 
 const {Title} = Typography;
 
@@ -217,9 +218,9 @@ const Permission: React.FC = () => {
         if (record?.classTeacherEmail) {
           return (
             <Button
-              icon={<EditOutlined />}
+              icon={<Edit />}
               shape="circle"
-              className="action-button"
+              className="action-button action-btn-classes"
               onClick={() => {
                 handleEditClick(record);
               }}

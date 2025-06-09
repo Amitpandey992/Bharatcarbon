@@ -1,205 +1,152 @@
 .home-container-layout {
   min-height: 100vh;
-  background: #FFFFFF;
+  background: #ffffff;
 
   .home-header {
-    background: #E5F4E5;
-    padding: 1.11vw 1.66vw; // 16px 24px ≈ (16/1440 * 100vw)
+    background: #e5f4e5;
+    padding: 1.11vw 1.66vw;
     height: auto;
     position: relative;
     overflow: hidden;
-    box-shadow: 0 0.07vw 0.28vw rgba(0, 0, 0, 0.05); // 1px 4px → vw
+    box-shadow: 0 0.07vw 0.28vw rgba(0, 0, 0, 0.05);
   }
 
   .action-card {
-    height: 100%;
-    min-height: 24.3vw; // 350px ≈ (350/1440)*100
+    flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    background: #F3F4F8;
-    width: 21.18vw; // 305px ≈ (305/1440)*100
-    border-radius: 0.83vw; // 12px ≈ 0.83vw
+    align-items: center;
+    width: 19.4375rem;
+    min-height: 18.0625rem;
+    flex-shrink: 0;
+    border-radius: 0.75rem;
+    background: var(--Neutrals-100, #f3f4f8);
+    box-sizing: border-box;
+
+    .ant-card-body {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .action-card-title-div {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+
+      .action-card-title {
+        color: var(--Neutrals-700, #404252);
+        font-family: Montserrat;
+        font-size: 1.25rem;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 120%;
+        width: 9.4375rem;
+      }
+
+      .action-card-title-number {
+        color: var(--Neutrals-800, #282a3a);
+        font-family: Montserrat;
+        font-size: 3rem;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 120%;
+        white-space: nowrap;
+      }
+    }
+  }
+
+  .carousel-div {
+    width: 19.4375rem;
+    flex-shrink: 0;
+    margin: 0 0.5rem;
   }
 }
 
+.img-second-carousel {
+  width: 15.5rem;
+  height: 9rem;
+  flex-shrink: 0;
+  aspect-ratio: 31/18;
+  margin: auto;
+}
 
+.title-description {
+  color: #000;
+  text-align: center;
+  font-family: Montserrat;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 120%;
+}
 
+.carousel-inner-btn {
+  background: #719a5d;
+  border-color: #719a5d;
+}
 
+.body-style-property {
+  padding: 0.5rem 0rem 0.5rem 0rem !important;
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
 
+.content-overlay-div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+.header-title {
+  color: #000000;
+  margin-top: 0.7vw;
+  font-weight: 500;
+  font-size: 1.1vw;
+  line-height: 120%;
+  letter-spacing: 0%;
+}
 
+.institute-name-title {
+  font-weight: 400;
+  font-size: 1.1vw;
+  line-height: 120%;
+  letter-spacing: 0%;
+  color: #404252;
+}
 
+.country-title {
+  color: #000000;
+  font-weight: 500;
+  font-size: 1.11vw;
+  line-height: 120%;
+  letter-spacing: 0%;
+}
 
+.divider-div {
+  height: 0.069vw;
+  width: 100%;
+  background-color: #bbbdc4;
+  margin-right: 0.833vw;
+  margin-top: 0.069vw;
+}
 
+.main-title-div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// .home-layout {
-//   min-height: 100vh;
-//   background-color: #f5f5f5;
-// }
-
-// .home-header {
-//   position: relative;
-//   padding: 2rem 4rem;
-//   background-color: white;
-//   overflow: hidden;
-
-//   .bg-left,
-//   .bg-right {
-//     position: absolute;
-//     top: 0;
-//     width: 300px;
-//     height: 100%;
-//     background-size: cover;
-//     background-repeat: no-repeat;
-//     opacity: 0.05;
-//     z-index: 1;
-//   }
-
-
-//   .bg-left {
-//     left: 0;
-//   }
-
-//   .bg-right {
-//     right: 0;
-//   }
-
-//   .header-content {
-//     position: relative;
-//     z-index: 2;
-
-//     .header-card {
-//       background-color: white;
-//       border-radius: 8px;
-//       padding: 2rem;
-//       box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
-//     }
-
-//     .header-text-wrapper {
-//       .settings-button-wrapper {
-//         display: flex;
-//         justify-content: flex-end;
-//       }
-
-//       .header-label {
-//         display: block;
-//         font-size: 14px;
-//         font-weight: 500;
-//         color: #888;
-//         margin-bottom: 4px;
-//       }
-
-//       .school-name {
-//         font-size: 24px;
-//         font-weight: 600;
-//         color: #333;
-//       }
-//     }
-
-//     .divider-line {
-//       height: 1px;
-//       background-color: #e8e8e8;
-//       margin: 1.5rem 0;
-//     }
-
-//     .location-info {
-//       display: flex;
-//       align-items: center;
-//       gap: 0.5rem;
-
-//       .flag-icon {
-//         width: 16px;
-//         height: auto;
-//       }
-//     }
-//   }
-
-//   .bottom-divider {
-//     margin-top: 2rem;
-//   }
-// }
-
-// .home-content {
-//   padding: 2rem 4rem;
-//   background-color: #f9f9f9;
-
-//   .carousel-wrapper {
-//     .carousel-header {
-//       display: flex;
-//       justify-content: space-between;
-//       align-items: center;
-//       margin-bottom: 1.5rem;
-//     }
-
-//     .carousel-slide {
-//       padding: 0 0.5rem;
-//     }
-//   }
-// }
-
-// .action-card {
-//   display: flex;
-//   flex-direction: column;
-//   height: 100%;
-//   justify-content: space-between;
-
-//   .card-title {
-//     margin-bottom: 1rem;
-//   }
-
-//   .card-description {
-//     display: flex;
-//     flex-direction: column;
-//     align-items: flex-start;
-//     margin-bottom: 1rem;
-
-//     .card-image {
-//       width: 64px;
-//       height: 64px;
-//       object-fit: contain;
-//       margin-bottom: 0.5rem;
-//     }
-
-//     .description-text {
-//       font-size: 14px;
-//       color: #555;
-//     }
-//   }
-
-//   .card-paragraph {
-//     margin: 0;
-//   }
-
-//   .action-button {
-//     align-self: flex-start;
-//   }
-// }
+.carousel-images {
+  width: 12.2vw;
+  height: 7.1vw;
+  margin: auto;
+}

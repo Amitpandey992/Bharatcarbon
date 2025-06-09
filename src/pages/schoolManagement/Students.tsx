@@ -1,11 +1,4 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
-import {
-  CheckCircleOutlined,
-  DeleteOutlined,
-  EditOutlined,
-  PlusCircleFilled,
-  XOutlined
-} from '@ant-design/icons';
+import {CloseOutlined, DeleteOutlined, PlusOutlined} from '@ant-design/icons';
 import {
   Typography,
   Card,
@@ -17,18 +10,20 @@ import {
   Select,
   DatePicker,
   Divider,
-  Form,
   message,
   Popconfirm
 } from 'antd';
 import dayjs from 'dayjs';
 import React, {useEffect, useRef, useState} from 'react';
 
+import {ReactComponent as AddPlus} from '../../assets/icons/Add_Plus.svg';
 import {ReactComponent as DownloadFileIcon} from '../../assets/icons/File_Download.svg';
 import {useAuth} from '../../context/AuthContext';
 import {SchoolManagement} from '../../services/schoolManagement.service';
 import {StudentMangementService} from '../../services/studentMangement.service';
 import {ClassBySectionType, studentType} from '../../shared/types';
+
+import {ReactComponent as Edit} from './../../assets/icons/Edit_Pencil_02.svg';
 
 const {Title} = Typography;
 const {Option} = Select;
@@ -43,16 +38,12 @@ const createNewStudent = {
   isNew: true
 };
 
-// Helper function to get current academic year
 const getCurrentAcademicYear = (): string => {
   const currentDate = new Date();
   const currentYear = currentDate.getFullYear();
-  const currentMonth = currentDate.getMonth(); // 0-based (0 = January, 11 = December)
+  const currentMonth = currentDate.getMonth();
 
-  // Academic year typically starts in April (month 3) or July (month 6)
-  // Adjust this logic based on your academic year start month
   if (currentMonth >= 3) {
-    // April onwards
     return `${currentYear} - ${(currentYear + 1).toString().slice(-2)}`;
   } else {
     return `${currentYear - 1} - ${currentYear.toString().slice(-2)}`;
@@ -60,7 +51,6 @@ const getCurrentAcademicYear = (): string => {
 };
 
 const Students: React.FC = () => {
-  // Sample data for the table
   const [editingKey, setEditingKey] = useState<string>('');
   const [studentsData, setStudentsData] = useState<studentType[]>([
     createNewStudent
@@ -90,7 +80,6 @@ const Students: React.FC = () => {
 
     console.warn('record', record);
 
-    // Check if all required fields are filled
     if (!firstName || firstName.trim() === '') {
       await message.error('First name is required');
 
@@ -115,7 +104,6 @@ const Students: React.FC = () => {
       return false;
     }
 
-    // Validate email format
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
       await message.error('Please enter a valid email address');
@@ -123,7 +111,6 @@ const Students: React.FC = () => {
       return false;
     }
 
-    // Validate mobile number format (assuming 10 digits)
     const mobileRegex = /^[0-9]{10}$/;
     if (!mobileRegex.test(mobileNumber)) {
       await message.error('Please enter a valid 10-digit mobile number');
@@ -131,7 +118,6 @@ const Students: React.FC = () => {
       return false;
     }
 
-    // Validate name format (only letters and spaces)
     const nameRegex = /^[a-zA-Z\s]+$/;
     if (!nameRegex.test(firstName)) {
       await message.error('First name should contain only letters and spaces');
@@ -166,8 +152,7 @@ const Students: React.FC = () => {
         section: selectedSection,
         schoolCollegeId: currentLoggedInData?.institute?.schoolCollegeId
       };
-      // Create new student
-      const response = await StudentMangementService.createStudent(data);
+      await StudentMangementService.createStudent(data);
       setStudentsData([createNewStudent]);
       await fetchStudents();
       await message.success('Student Created Successfully');
@@ -191,11 +176,7 @@ const Students: React.FC = () => {
         mobileNumber: values.mobileNumber,
         schoolCollegeId: currentLoggedInData?.institute?.schoolCollegeId
       };
-      // Create new student
-      const response = await StudentMangementService.updateStudent(
-        values._id,
-        data
-      );
+      await StudentMangementService.updateStudent(values._id, data);
       setStudentsData([createNewStudent]);
       setEditingKey('');
       await fetchStudents();
@@ -204,14 +185,13 @@ const Students: React.FC = () => {
       console.error('Error saving student:', error);
       void message.error({
         content: `Error saving student: ${error?.message || 'Unknown error'}`,
-        duration: 3 // Auto dismiss after 3 seconds
+        duration: 3
       });
     } finally {
       setLoading(false);
     }
   };
 
-  // Define columns for student table
   const columns = [
     {
       title: 'First Name',
@@ -357,9 +337,9 @@ const Students: React.FC = () => {
               <Button
                 type="primary"
                 shape="circle"
-                icon={<PlusCircleFilled />}
+                icon={<AddPlus />}
                 style={{
-                  backgroundColor: '#52c41a',
+                  background: '#719A5D',
                   borderColor: '#52c41a'
                 }}
                 onClick={() => {
@@ -370,7 +350,7 @@ const Students: React.FC = () => {
             ) : !isEditing ? (
               <>
                 <Button
-                  icon={<EditOutlined />}
+                  icon={<Edit />}
                   shape="circle"
                   className="action-button"
                   onClick={() => {
@@ -411,17 +391,17 @@ const Students: React.FC = () => {
             ) : (
               <>
                 <Button
-                  icon={<CheckCircleOutlined />}
+                  icon={<PlusOutlined />}
                   shape="circle"
-                  className="action-button"
+                  className="action-button  "
                   onClick={() => {
                     void handleEditStudent(record);
                   }}
                 />
                 <Button
-                  icon={<XOutlined />}
+                  icon={<CloseOutlined />}
                   shape="circle"
-                  className="action-button"
+                  className="action-button "
                   onClick={() => {
                     setEditingKey('');
                   }}
@@ -434,12 +414,11 @@ const Students: React.FC = () => {
     }
   ];
 
-  // Add this function before the Students component
   const downloadSampleExcel = () => {
     const link = document.createElement('a');
-    link.href = '/assets/samples/student_sample.xlsx'; // Path to your file in public folder
-    link.download = 'Bharat_Carbon_Student_Sample.xlsx'; // This forces download
-    link.style.display = 'none'; // Hide the link
+    link.href = '/assets/samples/student_sample.xlsx';
+    link.download = 'Bharat_Carbon_Student_Sample.xlsx';
+    link.style.display = 'none';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -449,7 +428,6 @@ const Students: React.FC = () => {
     console.warn(`Selected class: ${value}`);
     setStudentsData([createNewStudent]);
     setSelectedClass(value);
-    // Find the sections for the selected class and set the first one
     const selectedClassData = classeSections.find(
       (item) => item.class === value
     );
@@ -461,7 +439,6 @@ const Students: React.FC = () => {
   const fetchClassAndSection = async () => {
     setLoading(true);
     try {
-      // Fetch students data from the API
       const res = await SchoolManagement.getClassBySectionList(
         currentLoggedInData?.institute?.schoolCollegeId,
         selectedYear
@@ -497,20 +474,17 @@ const Students: React.FC = () => {
     }
   };
 
-  // Helper function to convert academic year string to dayjs object
   const academicYearToDate = (academicYear: string) => {
     const startYear = academicYear.split(' - ')[0];
 
-    return dayjs(`${startYear}-04-01`); // Assuming academic year starts in April
+    return dayjs(`${startYear}-04-01`);
   };
 
-  // Helper function to convert dayjs object to academic year string
   const dateToAcademicYear = (date: dayjs.Dayjs) => {
     const year = date.year();
-    const month = date.month(); // 0-based
+    const month = date.month();
 
     if (month >= 3) {
-      // April onwards
       return `${year} - ${(year + 1).toString().slice(-2)}`;
     } else {
       return `${year - 1} - ${year.toString().slice(-2)}`;
@@ -557,7 +531,6 @@ const Students: React.FC = () => {
     <div className="classes-container">
       <>
         <Card bordered={false}>
-          {/* Header row with title and date selector */}
           <Row justify="space-between" align="middle">
             <Col>
               <Title level={4} className="title-main">
@@ -575,7 +548,6 @@ const Students: React.FC = () => {
                     const academicYear = dateToAcademicYear(value);
                     setStudentsData([createNewStudent]);
                     setSelectedYear(academicYear);
-                    console.warn(`Selected academic year: ${academicYear}`);
                   } else {
                     setStudentsData([createNewStudent]);
                     setSelectedYear(getCurrentAcademicYear());
@@ -585,7 +557,6 @@ const Students: React.FC = () => {
             </Col>
           </Row>
           <Divider></Divider>
-          {/* Subheader with title and selectors */}
           <Row
             justify="space-between"
             align="middle"
@@ -617,7 +588,6 @@ const Students: React.FC = () => {
                   style={{width: 160}}
                   className="custom-select"
                   onChange={(value) => {
-                    console.warn(`Selected value: ${value}`);
                     setStudentsData([createNewStudent]);
                     setSelectedSection(value);
                   }}
@@ -685,7 +655,6 @@ const Students: React.FC = () => {
             </Col>
           </Row>
 
-          {/* Table component */}
           <Table
             className="custom-table"
             columns={columns}

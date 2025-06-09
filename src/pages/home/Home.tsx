@@ -24,6 +24,8 @@ import sustainabilityBg from '../../assets/homeimage.jpg';
 import inFlag from '../../assets/icons/IN.svg';
 import instituteInfoIcon from '../../assets/institutioninfo.png';
 import {InstituteResponse} from '../../shared/types';
+
+import {ReactComponent as CheckTick} from './../../assets/icons/bxs-check-circle.svg';
 const {Header, Content} = Layout;
 const {Title, Text} = Typography;
 
@@ -34,6 +36,12 @@ interface ActionCardProps {
   icon: React.ReactNode;
 }
 
+interface ActionCardPropsForSecondCarousel {
+  title: string;
+  titleDetails: string;
+  icon: React.ReactNode;
+}
+
 const ActionCard: React.FC<ActionCardProps> = ({
   title,
   description,
@@ -41,53 +49,72 @@ const ActionCard: React.FC<ActionCardProps> = ({
   icon
 }) => (
   <Card
-    className="action-card"
     bodyStyle={{
-      flex: 1,
+      padding: '0.5rem 0rem 0.5rem 0rem',
+      height: '100%',
       display: 'flex',
       flexDirection: 'column',
-      padding: '1.7vw'
+      justifyContent: 'space-between',
+      alignItems: 'center'
     }}
+    className="action-card"
   >
-    <div style={{marginBottom: '1.1vw'}}>
-      {' '}
+    <div
+      style={{marginBottom: '1.1vw', paddingInline: '0.5rem'}}
+      className="action-card-title-div"
+    >
       <Title
         level={4}
-        style={{
-          color: '#404252',
-          fontWeight: 700,
-          fontSize: '1.4vw',
-          lineHeight: '120%',
-          letterSpacing: '0%'
-        }}
+        className="action-card-title"
+        style={{whiteSpace: 'nowrap'}}
       >
         {title}
       </Title>
+      <div>{<CheckTick />}</div>
     </div>
-    <div style={{flex: 1}}>
-      {icon}
-      <Text
-        style={{
-          color: '#000000',
-          fontWeight: '500',
-          fontSize: '0.83vw',
-          lineHeight: '120%',
-          letterSpacing: '0%',
-          textAlign: 'center'
-        }}
-      >
-        {description}
-      </Text>
-    </div>
-    <Button
-      type="primary"
+    <div
       style={{
-        background: '#719A5D',
-        borderColor: '#719A5D'
+        flex: 1,
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center'
       }}
     >
-      {buttonText}
-    </Button>
+      {icon}
+      <Text className="title-description">{description}</Text>
+    </div>
+    <div style={{marginTop: '1.1vw'}}>
+      <Button type="primary" className="carousel-inner-btn" block>
+        {buttonText}
+      </Button>
+    </div>
+  </Card>
+);
+
+const ActionCardForSecondCarousel: React.FC<
+  ActionCardPropsForSecondCarousel
+> = ({title, titleDetails, icon}) => (
+  <Card
+    className="action-card"
+    bodyStyle={{
+      padding: '0.5rem 0rem 0.5rem 0rem',
+      height: '100%',
+      display: 'flex',
+      flexDirection: 'column',
+      justifyContent: 'space-between',
+      alignItems: 'center'
+    }}
+  >
+    <div className="action-card-title-div">
+      {' '}
+      <Title level={4} className="action-card-title">
+        {title}
+      </Title>
+      <Title level={4} className="action-card-title-number">
+        {titleDetails}
+      </Title>
+    </div>
+    <div className="action-card-icon-container">{icon}</div>
   </Card>
 );
 
@@ -108,7 +135,6 @@ const Home: React.FC = () => {
   return (
     <Layout className="home-container-layout">
       <Header className="home-header">
-        {/* Left illustration */}
         <div
           style={{
             position: 'absolute',
@@ -125,7 +151,6 @@ const Home: React.FC = () => {
           }}
         />
 
-        {/* Right illustration */}
         <div
           style={{
             position: 'absolute',
@@ -142,16 +167,7 @@ const Home: React.FC = () => {
           }}
         />
 
-        {/* Content overlay */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            position: 'relative',
-            zIndex: 1
-          }}
-        >
+        <div className="content-overlay-div">
           <Col
             span={15}
             style={{
@@ -170,18 +186,7 @@ const Home: React.FC = () => {
                   size="large"
                 />
               </Row>
-              <Text
-                style={{
-                  color: '#000000',
-                  marginTop: '0.7vw',
-                  fontWeight: 500,
-                  fontSize: '1.1vw',
-                  lineHeight: '120%',
-                  letterSpacing: '0%'
-                }}
-              >
-                Sustainability Profile
-              </Text>
+              <Text className="header-title">Sustainability Profile</Text>
               <Title
                 level={2}
                 style={{
@@ -196,70 +201,27 @@ const Home: React.FC = () => {
                 {instituteInfo.institutionName}
               </Title>
             </div>
-            <div
-              style={{
-                height: '0.069vw',
-                width: '100%',
-                backgroundColor: '#BBBDC4',
-                marginRight: '0.833vw',
-                marginTop: '0.069vw'
-              }}
-            />
+            <div className="divider-div" />
             <Space align="center" style={{marginTop: '0.556vw'}}>
               <EnvironmentOutlined />
-              <Text
-                style={{
-                  fontWeight: 400,
-                  fontSize: '1.1vw',
-                  lineHeight: '120%',
-                  letterSpacing: '0%',
-                  color: '#404252'
-                }}
-              >
+              <Text className="institute-name-title">
                 {instituteInfo.address}
-                {/* 304, Church Street, Pune */}
               </Text>
               <img
                 src={inFlag}
                 alt=""
                 style={{width: '1.39vw', marginLeft: '0.28vw'}}
               />
-              <Text
-                style={{
-                  color: '#000000',
-                  fontWeight: 500,
-                  fontSize: '1.11vw',
-
-                  lineHeight: '120%',
-                  letterSpacing: '0%'
-                }}
-              >
-                India
-              </Text>
+              <Text className="country-title">India</Text>
             </Space>
-            <div
-              style={{
-                height: '0.069vw',
-                width: '100%',
-                backgroundColor: '#BBBDC4',
-                marginRight: '0.833vw',
-                marginTop: '0.069vw'
-              }}
-            />
+            <div className="divider-div" />
           </Col>
         </div>
         <Divider style={{margin: '1.11vw 0 0 0'}} />
       </Header>
       <Content style={{padding: '1.67vw'}}>
         <div style={{position: 'relative'}}>
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              marginBottom: '1.11vw'
-            }}
-          >
+          <div className="main-title-div">
             <Title level={3} style={{marginTop: 15}}>
               Get Started
             </Title>
@@ -269,23 +231,26 @@ const Home: React.FC = () => {
                 onClick={handlePrev}
                 shape="circle"
                 type="text"
+                className="action-btn-classes"
               />
               <Button
                 icon={<RightOutlined />}
                 onClick={handleNext}
                 shape="circle"
                 type="text"
+                className="action-btn-classes"
               />
             </Space>
           </div>
 
           <Carousel
+            style={{marginBottom: '2rem'}}
             ref={carouselRef}
             dots={false}
             slidesToShow={3}
             slidesToScroll={1}
           >
-            <div style={{padding: '0.55vw', backgroundColor: '#F3F4F8'}}>
+            <div className="carousel-div">
               <ActionCard
                 title="Institute Info"
                 description={
@@ -299,12 +264,12 @@ const Home: React.FC = () => {
                   <img
                     src={instituteInfoIcon}
                     alt="Institute Info"
-                    style={{width: '12.2vw', height: '7.1vw', margin: 'auto'}}
+                    className="carousel-images"
                   />
                 }
               />
             </div>
-            <div style={{padding: '0.56vw'}}>
+            <div className="carousel-div">
               <ActionCard
                 title="Add Classes"
                 description={
@@ -318,12 +283,12 @@ const Home: React.FC = () => {
                   <img
                     src={addClasses}
                     alt="Institute Info"
-                    style={{width: '12.22vw', height: '7.08vw', margin: 'auto'}}
+                    className="carousel-images"
                   />
                 }
               />
             </div>
-            <div style={{padding: '0.56vw'}}>
+            <div className="carousel-div">
               <ActionCard
                 title="Add Permissions"
                 description={
@@ -337,12 +302,12 @@ const Home: React.FC = () => {
                   <img
                     src={addPermission}
                     alt="add permission"
-                    style={{width: '12.22vw', height: '7.08vw', margin: 'auto'}}
+                    className="carousel-images"
                   />
                 }
               />
             </div>
-            <div style={{padding: '8px'}}>
+            <div className="carousel-div">
               <ActionCard
                 title="Add Students"
                 description={
@@ -356,7 +321,55 @@ const Home: React.FC = () => {
                   <img
                     src={addStudent}
                     alt="Add Students"
-                    style={{width: '12.22vw', height: '7.08vw', margin: 'auto'}}
+                    className="carousel-images"
+                  />
+                }
+              />
+            </div>
+          </Carousel>
+
+          {/* Eco club */}
+          <Carousel
+            ref={carouselRef}
+            dots={false}
+            slidesToShow={3}
+            slidesToScroll={1}
+          >
+            <div className="carousel-div">
+              <ActionCardForSecondCarousel
+                title="Number of Classes"
+                titleDetails="20"
+                icon={
+                  <img
+                    src={instituteInfoIcon}
+                    alt="Institute Info"
+                    className="img-second-carousel"
+                  />
+                }
+              />
+            </div>
+            <div className="carousel-div">
+              <ActionCardForSecondCarousel
+                title="Number of Teachers"
+                titleDetails="40"
+                icon={
+                  <img
+                    src={addClasses}
+                    alt="Institute Info"
+                    className="img-second-carousel"
+                  />
+                }
+              />
+            </div>
+            <div className="carousel-div">
+              <ActionCardForSecondCarousel
+                title="Number of Students"
+                titleDetails="2000"
+                icon={
+                  <img
+                    src={addPermission}
+                    alt="add permission"
+                    className="img-second-carousel"
                   />
                 }
               />

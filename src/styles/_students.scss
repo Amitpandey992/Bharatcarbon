@@ -1,28 +1,36 @@
 .student-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 5px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 5px;
 
-    .ant-card {
-        background-color: #f8f9fa;
-    }
+  .ant-card {
+    background-color: #f8f9fa;
+  }
 
-    .title-main {
-        margin: 0;
-        font-weight: 700;
-    }
+  .title-main {
+    margin: 0;
+    font-weight: 700;
+  }
 
-    .student-details-row {
-        margin-block: 16px;
-    }
+  .student-details-row {
+    margin-block: 16px;
+  }
 
-    .custom-select .ant-select-selector {
-        font-weight: 500;
-        color: #282A3A
-    }
+  .custom-select .ant-select-selector {
+    font-weight: 500;
+    color: #282a3a;
+  }
 
-    .custom-select .ant-select-item-option-content {
-        font-weight: 500;
-        color: #282A3A
-    }
+  .custom-select .ant-select-item-option-content {
+    font-weight: 500;
+    color: #282a3a;
+  }
+
+  .action-btn-classes:hover,
+  .action-btn-classes:focus {
+    background-color: #fafafa !important;
+    border-color: var(--Light-Green-Shades-Green700, #719a5d) !important;
+    color: var(--Light-Green-Shades-Green700, #719a5d) !important;
+    box-shadow: none !important;
+  }
 }

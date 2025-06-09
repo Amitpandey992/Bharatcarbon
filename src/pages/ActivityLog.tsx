@@ -16,6 +16,7 @@ import type {TableColumnsType} from 'antd';
 import dayjs from 'dayjs';
 import React, {useState} from 'react';
 
+
 const {Title} = Typography;
 const {RangePicker} = DatePicker;
 const {Option} = Select;
@@ -30,7 +31,6 @@ interface ActivityLogData {
 }
 
 const ActivityLog: React.FC = () => {
-  // Sample data for the table
   const activityData: ActivityLogData[] = [
     {
       key: '1',
@@ -90,7 +90,6 @@ const ActivityLog: React.FC = () => {
     }
   ];
 
-  // Define table columns
   const columns: TableColumnsType<ActivityLogData> = [
     {
       title: 'Date/Time',
@@ -118,13 +117,11 @@ const ActivityLog: React.FC = () => {
     }
   ];
 
-  // Initial date range for the RangePicker
   const [dateRange, setDateRange] = useState<[dayjs.Dayjs, dayjs.Dayjs]>([
     dayjs('2024-02-01'),
     dayjs('2024-06-10')
   ]);
 
-  // Initial selected user for the dropdown
   const [selectedUser, setSelectedUser] = useState<string>('all');
 
   return (
